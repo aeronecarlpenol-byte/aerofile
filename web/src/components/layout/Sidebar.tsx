@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard, GitMerge, RefreshCw,
-  FileText, FolderOpen, Menu, X,
+  FileText, FolderOpen, Menu, X, Wrench, ScanText, Compass,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BRAND } from "@/lib/brand";
@@ -23,12 +23,15 @@ const NAV_GROUPS = [
       { href: "/merge",     icon: GitMerge,   label: "Merge Studio" },
       { href: "/convert",   icon: RefreshCw,  label: "Converter"    },
       { href: "/pdf-tools", icon: FileText,   label: "PDF Tools"    },
+      { href: "/tools",     icon: Wrench,     label: "Image & Data" },
+      { href: "/ocr",       icon: ScanText,   label: "OCR Extract"  },
     ],
   },
   {
-    label: "STORAGE",
+    label: "DISCOVERY & STORAGE",
     items: [
-      { href: "/files",     icon: FolderOpen, label: "File Manager" },
+      { href: "/directory", icon: Compass,    label: "Format Directory" },
+      { href: "/files",     icon: FolderOpen, label: "File Manager"     },
     ],
   },
 ];

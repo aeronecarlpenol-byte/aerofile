@@ -5,6 +5,7 @@ import type {
   UploadResponse, SessionInfo, JobResult,
   MergeRequest, MergeValidationRequest, MergeValidationResult, MergeCapabilities,
   ConvertRequest, ConvertCapabilities, BatchConvertRequest, BatchConvertResponse,
+  FormatDetectionResult, ImageMetadataResult,
   SplitRequest, CompressRequest, RotateRequest, DeletePagesRequest,
 } from "@/types";
 
@@ -71,13 +72,54 @@ export async function getConvertCapabilities(): Promise<ConvertCapabilities> {
   return data;
 }
 
-export async function convertFile(req: ConvertRequest): Promise<JobResult> {
-  const { data } = await api.post<JobResult>("/api/convert", req);
+export async function convertFile(req: ConvertRequest, signal?: AbortSignal): Promise<JobResult> {
+  const { data } = await api.post<JobResult>("/api/convert", req, { signal });
   return data;
 }
 
-export async function convertBatch(req: BatchConvertRequest): Promise<BatchConvertResponse> {
-  const { data } = await api.post<BatchConvertResponse>("/api/convert/batch", req);
+export async function convertBatch(req: BatchConvertRequest, signal?: AbortSignal): Promise<BatchConvertResponse> {
+  const { data } = await api.post<BatchConvertResponse>("/api/convert/batch", req, { signal });
+  return data;
+}
+
+export async function detectFileFormat(file: File): Promise<FormatDetectionResult> {
+  const form = new FormData();
+  form.append("file", file.slice(0, 1024), file.name);
+  const { data } = await api.post<FormatDetectionResult>("/api/detect", form, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return data;
+}
+
+export async function transformImageTool(req: {
+  session_id: string;
+  file_id: string;
+  output_format: string;
+  quality?: number;
+  width?: number;
+  height?: number;
+  preserve_aspect_ratio?: boolean;
+  rotate_angle?: number;
+  crop_left?: number;
+  crop_top?: number;
+  crop_right?: number;
+  crop_bottom?: number;
+}): Promise<JobResult> {
+  const { data } = await api.post<JobResult>("/api/tools/image/transform", req);
+  return data;
+}
+
+export async function getImageMetadata(session_id: string, file_id: string): Promise<ImageMetadataResult> {
+  const { data } = await api.post<ImageMetadataResult>("/api/tools/image/metadata", { session_id, file_id });
+  return data;
+}
+
+export async function processDataTool(req: {
+  operation: "format_json" | "validate_json" | "format_xml" | "validate_xml";
+  content: string;
+  indent?: number;
+}): Promise<{ valid: boolean; formatted?: string | null; error?: string | null }> {
+  const { data } = await api.post("/api/tools/data/process", req);
   return data;
 }
 

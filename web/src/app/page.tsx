@@ -3,7 +3,7 @@
 import Link from "next/link";
 import {
   GitMerge, RefreshCw, FileText, FolderOpen,
-  ArrowUpRight, Shield, Zap, Layers,
+  ArrowUpRight, Shield, Zap, Layers, Wrench, ScanText, Compass,
 } from "lucide-react";
 import { Card } from "@/components/ui";
 import { AerofileLogo } from "@/components/ui/AerofileLogo";
@@ -42,19 +42,50 @@ const TOOLS = [
   },
   {
     code: "04",
+    kanji: "工",
+    href: "/tools",
+    icon: Wrench,
+    title: "IMAGE & DATA",
+    metric: "100% Local",
+    description: "Compress, resize, crop, rotate images & format JSON/CSV/TSV/XML.",
+    accent: "text-[#34D399]",
+  },
+  {
+    code: "05",
+    kanji: "読",
+    href: "/ocr",
+    icon: ScanText,
+    title: "OCR EXTRACT",
+    metric: "Tesseract.js",
+    description: "Extract text from images locally in your browser.",
+    accent: "text-[#D3BEF5]",
+  },
+  {
+    code: "06",
+    kanji: "覧",
+    href: "/directory",
+    icon: Compass,
+    title: "DIRECTORY",
+    metric: "Live Matrix",
+    description: "Search all genuinely supported conversion pairs by extension.",
+    accent: "text-[#B9A0E6]",
+  },
+  {
+    code: "07",
     kanji: "管",
     href: "/files",
     icon: FolderOpen,
     title: "FILE MANAGER",
     metric: "1h session",
     description: "Inspect uploads, preview pages, and export outputs.",
-    accent: "text-[#34D399]",
+    accent: "text-[#A78BFA]",
   },
 ];
 
 const FORMATS = [
-  "PDF", "PNG", "JPG", "JPEG", "WEBP", "BMP",
-  "TIFF", "GIF", "DOCX", "DOC", "PPTX", "PPT", "TXT", "RTF",
+  "PDF", "PNG", "JPG", "WEBP", "AVIF", "ICO", "BMP",
+  "TIFF", "GIF", "SVG", "DOCX", "TXT", "MD", "HTML", "RTF",
+  "JSON", "CSV", "TSV", "XML", "ZIP", "TAR", "GZ",
 ];
 
 export default function DashboardPage() {
@@ -82,10 +113,10 @@ export default function DashboardPage() {
         <div className="bg-[#111113] border border-[#37333E]/65 rounded-xl px-4 py-3 text-left sm:text-right w-full sm:w-auto sm:min-w-[196px]">
           <p className="text-[11px] font-mono text-[#C5C0CA]">Engine v{BRAND.version}</p>
           <p className="text-lg font-mono font-bold text-[#F6F3EF] tracking-tight mt-0.5">
-            14+ FORMATS
+            22+ FORMATS
           </p>
           <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#D3BEF5] mt-0.5">
-            ● SYSTEM ACTIVE
+            ● FREE · PRIVACY-FIRST
           </p>
         </div>
       </header>

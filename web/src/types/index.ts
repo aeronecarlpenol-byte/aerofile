@@ -2,15 +2,20 @@
 
 export type FileType =
   | "pdf" | "png" | "jpg" | "jpeg" | "webp"
-  | "bmp" | "gif" | "tiff" | "docx" | "doc"
-  | "pptx" | "ppt" | "xlsx" | "csv" | "txt" | "md" | "rtf"
-  | "json" | "xml" | "html" | "svg" | "odt" | "odp"
-  | "mp3" | "wav" | "flac" | "mp4" | "mov" | "mkv" | "webm";
+  | "bmp" | "gif" | "tiff" | "ico" | "avif"
+  | "docx" | "doc" | "pptx" | "ppt" | "xlsx" | "csv" | "tsv"
+  | "txt" | "md" | "rtf" | "json" | "xml" | "html" | "svg"
+  | "odt" | "odp" | "ods" | "zip" | "tar" | "gz"
+  | "mp3" | "wav" | "flac" | "aac" | "ogg" | "m4a" | "opus"
+  | "mp4" | "mov" | "mkv" | "webm" | "avi";
 
 export type OutputFormat =
-  | "pdf" | "docx" | "txt" | "md" | "html" | "json" | "xml" | "rtf" | "csv" | "xlsx"
-  | "pptx" | "png" | "jpg" | "webp" | "bmp" | "tiff" | "mp3" | "wav"
-  | "flac" | "mp4" | "mov" | "mkv" | "webm";
+  | "pdf" | "docx" | "txt" | "md" | "html" | "json" | "xml" | "rtf"
+  | "csv" | "tsv" | "xlsx" | "ods" | "odt" | "pptx"
+  | "png" | "jpg" | "webp" | "bmp" | "tiff" | "gif" | "ico" | "avif"
+  | "zip" | "tar" | "gz"
+  | "mp3" | "wav" | "flac" | "aac" | "ogg" | "m4a" | "opus"
+  | "mp4" | "mov" | "mkv" | "webm" | "avi";
 
 export interface UploadedFile {
   file_id: string;
@@ -43,6 +48,7 @@ export interface JobResult {
   size_bytes: number;
   page_count?: number;
   download_url: string;
+  is_lossy?: boolean;
   warnings: string[];
 }
 
@@ -126,13 +132,53 @@ export interface MergeCapabilities {
 export interface ConvertCapabilities {
   matrix: Record<string, OutputFormat[]>;
   supported_sources: string[];
+  lossy_targets?: string[];
   optional_backends: Record<string, boolean>;
+}
+
+export interface FormatDetectionResult {
+  filename: string;
+  declared_extension: string | null;
+  detected_format: string | null;
+  signature_format: string | null;
+  mismatched_extension: boolean;
+  category: string;
+  mime_type: string;
+  recommended_outputs: OutputFormat[];
+  is_supported: boolean;
+  warnings: string[];
+}
+
+export interface ImageMetadataResult {
+  format: string;
+  width: number;
+  height: number;
+  mode: string;
+  has_transparency: boolean;
+  dpi?: number[] | null;
+  exif: Record<string, string>;
+}
+
+export interface ConversionHistoryEntry {
+  id: string;
+  originalFilename: string;
+  outputFilename: string;
+  conversionType: string;
+  timestamp: string;
+  status: "completed" | "failed";
+  processingMode: "local" | "server";
+  sizeBytes?: number;
 }
 
 export interface BatchConvertItem {
   file_id: string;
   output_format: OutputFormat;
   quality?: number;
+  width?: number;
+  height?: number;
+  preserve_aspect_ratio?: boolean;
+  preserve_transparency?: boolean;
+  preserve_metadata?: boolean;
 }
 
 export interface BatchConvertRequest {
@@ -163,6 +209,11 @@ export interface ConvertRequest {
   file_id: string;
   output_format: OutputFormat;
   quality?: number;
+  width?: number;
+  height?: number;
+  preserve_aspect_ratio?: boolean;
+  preserve_transparency?: boolean;
+  preserve_metadata?: boolean;
 }
 
 export interface SplitRequest {

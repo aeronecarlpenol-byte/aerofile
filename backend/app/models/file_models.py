@@ -16,12 +16,15 @@ class FileType(str, Enum):
     BMP   = "bmp"
     GIF   = "gif"
     TIFF  = "tiff"
+    ICO   = "ico"
+    AVIF  = "avif"
     DOCX  = "docx"
     DOC   = "doc"
     PPTX  = "pptx"
     PPT   = "ppt"
     XLSX  = "xlsx"
     CSV   = "csv"
+    TSV   = "tsv"
     TXT   = "txt"
     MD    = "md"
     RTF   = "rtf"
@@ -31,13 +34,22 @@ class FileType(str, Enum):
     SVG   = "svg"
     ODT   = "odt"
     ODP   = "odp"
+    ODS   = "ods"
+    ZIP   = "zip"
+    TAR   = "tar"
+    GZ    = "gz"
     MP3   = "mp3"
     WAV   = "wav"
     FLAC  = "flac"
+    AAC   = "aac"
+    OGG   = "ogg"
+    M4A   = "m4a"
+    OPUS  = "opus"
     MP4   = "mp4"
     MOV   = "mov"
     MKV   = "mkv"
     WEBM  = "webm"
+    AVI   = "avi"
 
 
 class OutputFormat(str, Enum):
@@ -50,20 +62,34 @@ class OutputFormat(str, Enum):
     XML  = "xml"
     RTF  = "rtf"
     CSV  = "csv"
+    TSV  = "tsv"
     XLSX = "xlsx"
+    ODS  = "ods"
+    ODT  = "odt"
     PPTX = "pptx"
     PNG  = "png"
     JPG  = "jpg"
     WEBP = "webp"
     BMP  = "bmp"
     TIFF = "tiff"
+    GIF  = "gif"
+    ICO  = "ico"
+    AVIF = "avif"
+    ZIP  = "zip"
+    TAR  = "tar"
+    GZ   = "gz"
     MP3  = "mp3"
     WAV  = "wav"
     FLAC = "flac"
+    AAC  = "aac"
+    OGG  = "ogg"
+    M4A  = "m4a"
+    OPUS = "opus"
     MP4  = "mp4"
     MOV  = "mov"
     MKV  = "mkv"
     WEBM = "webm"
+    AVI  = "avi"
 
 
 class UploadedFile(BaseModel):
@@ -142,12 +168,22 @@ class ConvertRequest(BaseModel):
     file_id: str
     output_format: OutputFormat
     quality: int = Field(default=85, ge=1, le=100)
+    width: Optional[int] = Field(default=None, ge=1, le=16384)
+    height: Optional[int] = Field(default=None, ge=1, le=16384)
+    preserve_aspect_ratio: bool = True
+    preserve_transparency: bool = True
+    preserve_metadata: bool = True
 
 
 class BatchConvertItem(BaseModel):
     file_id: str
     output_format: OutputFormat
     quality: int = Field(default=85, ge=1, le=100)
+    width: Optional[int] = Field(default=None, ge=1, le=16384)
+    height: Optional[int] = Field(default=None, ge=1, le=16384)
+    preserve_aspect_ratio: bool = True
+    preserve_transparency: bool = True
+    preserve_metadata: bool = True
 
 
 class BatchConvertRequest(BaseModel):
@@ -251,6 +287,7 @@ class JobResult(BaseModel):
     size_bytes: int
     page_count: Optional[int] = None
     download_url: str
+    is_lossy: bool = False
     warnings: list[str] = []
 
 

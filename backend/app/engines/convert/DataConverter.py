@@ -246,3 +246,129 @@ def html_to_txt(src_path: Path, out_path: Path) -> Path:
     cleaned = "\n".join(ln.strip() for ln in text.splitlines() if ln.strip()) + "\n"
     out_path.write_text(cleaned, encoding="utf-8")
     return out_path
+
+
+def html_to_pdf(src_path: Path, out_path: Path) -> Path:
+    """Convert HTML into clean plain-text PDF when headless browser/LibreOffice is unavailable."""
+    tmp_txt = out_path.with_suffix(".tmp.txt")
+    try:
+        html_to_txt(src_path, tmp_txt)
+        return text_to_pdf(tmp_txt, out_path)
+    finally:
+        if tmp_txt.exists():
+            tmp_txt.unlink()
+
+
+def txt_to_markdown(src_path: Path, out_path: Path) -> Path:
+    text = _read_text(src_path)
+    out_path.write_text(text.rstrip() + "\n", encoding="utf-8")
+    return out_path
+
+
+def txt_to_html(src_path: Path, out_path: Path) -> Path:
+    text = _read_text(src_path)
+    paragraphs = [f"<p>{html.escape(ln)}</p>" if ln.strip() else "<br />" for ln in text.splitlines()]
+    body = "\n".join(paragraphs)
+    doc = (
+        "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
+        "<title>Converted Text</title></head><body>\n"
+        f"{body}\n</body></html>\n"
+    )
+    out_path.write_text(doc, encoding="utf-8")
+    return out_path
+
+
+def markdown_to_txt(src_path: Path, out_path: Path) -> Path:
+    md = _read_text(src_path)
+    txt = re.sub(r"^#{1,6}\s+", "", md, flags=re.MULTILINE)
+    txt = re.sub(r"\*\*(.+?)\*\*|\*(.+?)\*|`(.+?)`", r"\1\2\3", txt)
+    txt = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", txt)
+    out_path.write_text(txt.strip() + "\n", encoding="utf-8")
+    return out_path
+
+
+def rtf_to_txt(src_path: Path, out_path: Path) -> Path:
+    """Extract readable plain text from an RTF document using pure Python."""
+    raw = _read_text(src_path)
+    if not raw.lstrip().startswith("{\\rtf"):
+        raise ConversionError("Invalid RTF file header.")
+    # Remove RTF groups like {\fonttbl...}, {\colortbl...}, {\info...}
+    cleaned = re.sub(r"\{\\(?:fonttbl|colortbl|stylesheet|info|pict|object)[^{}]*(?:\{[^{}]*\}[^{}]*)*\}", "", raw)
+    cleaned = cleaned.replace("\\par", "\n").replace("\\line", "\n").replace("\\tab", "\t")
+    cleaned = re.sub(r"\\'([0-9a-fA-F]{2})", lambda m: bytes.fromhex(m.group(1)).decode("latin-1", errors="ignore"), cleaned)
+    cleaned = re.sub(r"\\[a-zA-Z]+-?\d* ?", "", cleaned)
+    cleaned = cleaned.replace("{", "").replace("}", "")
+    lines = [ln.strip() for ln in cleaned.splitlines() if ln.strip()]
+    out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out_path
+
+
+def _read_delimited(src_path: Path, delimiter: str) -> list[dict]:
+    text = _read_text(src_path)
+    reader = csv.DictReader(io.StringIO(text), delimiter=delimiter)
+    return list(reader)
+
+
+def csv_to_tsv(src_path: Path, out_path: Path) -> Path:
+    text = _read_text(src_path)
+    rows = list(csv.reader(io.StringIO(text)))
+    with open(out_path, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, delimiter="\t")
+        writer.writerows(rows)
+    return out_path
+
+
+def tsv_to_csv(src_path: Path, out_path: Path) -> Path:
+    text = _read_text(src_path)
+    rows = list(csv.reader(io.StringIO(text), delimiter="\t"))
+    with open(out_path, "w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerows(rows)
+    return out_path
+
+
+def tsv_to_json(src_path: Path, out_path: Path) -> Path:
+    rows = _read_delimited(src_path, "\t")
+    out_path.write_text(json.dumps(rows, indent=2, ensure_ascii=False), encoding="utf-8")
+    return out_path
+
+
+def json_to_tsv(src_path: Path, out_path: Path) -> Path:
+    data = json.loads(_read_text(src_path))
+    if isinstance(data, dict):
+        data = [data]
+    if not isinstance(data, list) or not all(isinstance(r, dict) for r in data) or not data:
+        raise ConversionError("JSON must be an object or non-empty array of objects to convert to TSV.")
+    headers: list[str] = []
+    seen: set[str] = set()
+    for row in data:
+        for k in row.keys():
+            ks = str(k)
+            if ks not in seen:
+                seen.add(ks)
+                headers.append(ks)
+    with open(out_path, "w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=headers, delimiter="\t", extrasaction="ignore")
+        writer.writeheader()
+        for row in data:
+            writer.writerow({str(k): (json.dumps(v) if isinstance(v, (dict, list)) else v) for k, v in row.items()})
+    return out_path
+
+
+def format_json_text(raw: str, indent: int = 2) -> dict:
+    try:
+        parsed = json.loads(raw)
+        formatted = json.dumps(parsed, indent=indent, ensure_ascii=False)
+        return {"valid": True, "formatted": formatted, "error": None}
+    except json.JSONDecodeError as e:
+        return {"valid": False, "formatted": None, "error": f"Line {e.lineno}, Col {e.colno}: {e.msg}"}
+
+
+def format_xml_text(raw: str) -> dict:
+    try:
+        root = ET.fromstring(raw)
+        ET.indent(root, space="  ")
+        formatted = ET.tostring(root, encoding="unicode")
+        return {"valid": True, "formatted": formatted, "error": None}
+    except ET.ParseError as e:
+        return {"valid": False, "formatted": None, "error": str(e)}

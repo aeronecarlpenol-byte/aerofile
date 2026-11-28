@@ -37,7 +37,16 @@ async def convert_file(request: ConvertRequest):
             original_name=file_meta.original_name,
             target_fmt=request.output_format.value,
             quality=request.quality,
+            width=request.width,
+            height=request.height,
+            preserve_aspect_ratio=request.preserve_aspect_ratio,
+            preserve_transparency=request.preserve_transparency,
+            preserve_metadata=request.preserve_metadata,
         )
+
+        warnings = [f"Processed in {res['duration_ms']} ms."]
+        if res.get("is_lossy"):
+            warnings.append(f"Lossy conversion: output format {res['output_format'].upper()} uses lossy compression.")
 
         return JobResult(
             job_id=res["job_id"],
@@ -46,7 +55,8 @@ async def convert_file(request: ConvertRequest):
             size_bytes=res["size_bytes"],
             page_count=res["page_count"],
             download_url=f"/api/download/{res['job_id']}",
-            warnings=[f"Processed in {res['duration_ms']} ms."],
+            is_lossy=res.get("is_lossy", False),
+            warnings=warnings,
         )
     except SessionNotFoundError as e:
         raise HTTPException(status_code=404, detail=e.message)
@@ -79,6 +89,11 @@ async def convert_batch(request: BatchConvertRequest):
                 "original_name": meta.original_name,
                 "output_format": item.output_format.value,
                 "quality": item.quality,
+                "width": item.width,
+                "height": item.height,
+                "preserve_aspect_ratio": item.preserve_aspect_ratio,
+                "preserve_transparency": item.preserve_transparency,
+                "preserve_metadata": item.preserve_metadata,
             })
         return get_conversion_engine().convert_batch(prepared)
     except SessionNotFoundError as e:

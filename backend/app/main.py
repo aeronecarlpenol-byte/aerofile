@@ -12,7 +12,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.config import settings
-from app.routers import upload, merge, convert, pdf_tools, preview, export
+from app.routers import upload, merge, convert, pdf_tools, preview, export, tools
 from app.utils.exceptions import UnifileException
 from app.services.file_service import cleanup_expired_sessions
 
@@ -94,6 +94,7 @@ app.include_router(convert.router)
 app.include_router(pdf_tools.router)
 app.include_router(preview.router)
 app.include_router(export.router)
+app.include_router(tools.router)
 
 # ─── Health check ─────────────────────────────────────────────────────────────
 
