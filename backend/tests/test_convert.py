@@ -1,5 +1,5 @@
 """
-UNIFILE Tests — Format Conversion
+AEROFILE Tests — Format Conversion
 """
 import io
 from PIL import Image
@@ -13,7 +13,7 @@ def _png_bytes():
 
 
 def _txt_bytes():
-    return b"UNIFILE conversion test file.\nThis tests txt-to-pdf conversion.\n" * 10
+    return b"AEROFILE conversion test file.\nThis tests txt-to-pdf conversion.\n" * 10
 
 
 def _upload(client, files):
@@ -62,7 +62,7 @@ def test_pdf_to_png(client):
     import fitz
     doc = fitz.open()
     page = doc.new_page()
-    page.insert_text((50, 50), "UNIFILE PDF→PNG test", fontsize=20)
+    page.insert_text((50, 50), "AEROFILE PDF→PNG test", fontsize=20)
     buf = io.BytesIO()
     doc.save(buf)
     pdf_bytes = buf.getvalue()

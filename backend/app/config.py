@@ -1,5 +1,5 @@
 """
-UNIFILE Backend — Configuration
+AEROFILE Backend — Configuration
 Creator: Aerone Carl P. Peñol
 """
 from pydantic_settings import BaseSettings
@@ -7,7 +7,7 @@ from pathlib import Path
 import os
 
 class Settings(BaseSettings):
-    APP_NAME: str = "UNIFILE"
+    APP_NAME: str = "AEROFILE"
     APP_VERSION: str = "1.0.0"
     APP_CREATOR: str = "Aerone Carl P. Peñol"
     DEBUG: bool = False

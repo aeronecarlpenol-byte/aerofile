@@ -1,5 +1,5 @@
 """
-UNIFILE Tests — Upload & Session
+AEROFILE Tests — Upload & Session
 """
 import io
 from PIL import Image
@@ -13,7 +13,7 @@ def _png_bytes():
 
 
 def _txt_bytes():
-    return b"Hello UNIFILE upload test."
+    return b"Hello AEROFILE upload test."
 
 
 def test_health(client):
@@ -25,7 +25,7 @@ def test_health(client):
 def test_root(client):
     r = client.get("/")
     data = r.json()
-    assert data["app"] == "UNIFILE"
+    assert data["app"] == "AEROFILE"
     assert "creator" in data
 
 

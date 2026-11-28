@@ -1,4 +1,4 @@
-// UNIFILE — Dashboard Page (Axiom Studia aesthetic)
+// AEROFILE — Dashboard Page (Axiom Studia × Jujutsu Kaisen technical aesthetic)
 "use client";
 import Link from "next/link";
 import {
@@ -6,19 +6,23 @@ import {
   ArrowUpRight, Shield, Zap, Layers,
 } from "lucide-react";
 import { Card } from "@/components/ui";
+import { AerofileLogo } from "@/components/ui/AerofileLogo";
+import { BRAND } from "@/lib/brand";
 
 const TOOLS = [
   {
     code: "01",
+    kanji: "統",
     href: "/merge",
     icon: GitMerge,
     title: "UNIVERSAL MERGE",
     metric: "Multi-format",
     description: "Combine PNG, JPG, PDF, DOCX, PPTX, TXT into one PDF.",
-    accent: "text-[#42C8FF]",
+    accent: "text-[#38BDF8]",
   },
   {
     code: "02",
+    kanji: "変",
     href: "/convert",
     icon: RefreshCw,
     title: "CONVERTER",
@@ -28,15 +32,17 @@ const TOOLS = [
   },
   {
     code: "03",
+    kanji: "編",
     href: "/pdf-tools",
     icon: FileText,
     title: "PDF TOOLS",
     metric: "4 operations",
     description: "Rotate, delete pages, split, and compress PDFs.",
-    accent: "text-[#A5B4FC]",
+    accent: "text-[#A78BFA]",
   },
   {
     code: "04",
+    kanji: "管",
     href: "/files",
     icon: FolderOpen,
     title: "FILE MANAGER",
@@ -57,61 +63,63 @@ export default function DashboardPage() {
 
       {/* Top Header Row — Axiom Studia style */}
       <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-        <div>
-          <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8CA0BA]">
-            ONE PLATFORM · EVERY FILE
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#F1F5F9] tracking-tight mt-1">
-            UNIFILE
-          </h1>
-          <p className="text-xs sm:text-sm text-[#8CA0BA] mt-1">
-            Unity of Files • Shared FastAPI Engine • Created by Aerone Carl P. Peñol
-          </p>
+        <div className="flex items-start gap-3.5">
+          <AerofileLogo size={42} className="mt-1 hidden sm:block drop-shadow-[0_0_16px_rgba(124,58,237,0.4)]" />
+          <div>
+            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8CA0BA]">
+              {BRAND.category}
+            </p>
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#F1F5F9] tracking-tight mt-1">
+              {BRAND.name}
+            </h1>
+            <p className="text-xs sm:text-sm text-[#8CA0BA] mt-1">
+              {BRAND.tagline} • {BRAND.attribution}
+            </p>
+          </div>
         </div>
 
         {/* Right Telemetry Card */}
-        <div className="bg-[#0A1120] border border-[#123E78]/65 rounded-xl px-4 py-3 text-right min-w-[190px]">
-          <p className="text-[11px] font-mono text-[#8CA0BA]">Universal Engine v1.0</p>
+        <div className="bg-[#0A1120] border border-[#123E78]/65 rounded-xl px-4 py-3 text-right min-w-[196px]">
+          <p className="text-[11px] font-mono text-[#8CA0BA]">Engine v{BRAND.version}</p>
           <p className="text-lg font-mono font-bold text-[#F1F5F9] tracking-tight mt-0.5">
             14+ FORMATS
           </p>
-          <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#42C8FF] mt-0.5">
+          <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#38BDF8] mt-0.5">
             ● SYSTEM ACTIVE
           </p>
         </div>
       </header>
 
-      {/* Main Feature Hero Panel — matching Axiom Studia "Lock in" card */}
+      {/* Main Feature Hero Panel — Axiom Studia × JJK Domain Expansion framing */}
       <section className="bg-[#0A1120] border border-[#123E78]/65 rounded-xl p-6 sm:p-8 relative overflow-hidden">
         <div
-          className="pointer-events-none absolute -right-24 -top-24 w-72 h-72 rounded-full opacity-20 blur-3xl"
-          style={{ background: "radial-gradient(circle, #1677FF, transparent 70%)" }}
+          className="pointer-events-none absolute -right-24 -top-24 w-72 h-72 rounded-full opacity-25 blur-3xl"
+          style={{ background: "radial-gradient(circle, #7C3AED 0%, #1677FF 50%, transparent 75%)" }}
         />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="max-w-xl">
-            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8CA0BA]">
-              UNIFIED WORKSPACE · NO LOGIN WALL
+            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#A78BFA]">
+              領域展開 · {BRAND.tagline}
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F1F5F9] tracking-tight mt-2">
-              Merge &amp; Convert
+              {BRAND.tagline}
             </h2>
-            <p className="text-sm text-[#8CA0BA] mt-2 leading-relaxed">
-              Combine documents, presentations, images, and text into one PDF—with real file
-              conversion, page previews, rotation, splitting, and automatic 1-hour cleanup.
+            <p className="text-sm text-[#8CA0BA] mt-2.5 leading-relaxed">
+              {BRAND.description}
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
+              <a
+                href="#tools"
+                className="inline-flex items-center gap-2 bg-[#1677FF] hover:bg-[#2B86FF] text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-[0_0_18px_rgba(22,119,255,0.4)] hover:shadow-[0_0_24px_rgba(56,189,248,0.45)] transition-all"
+              >
+                Explore Tools
+                <ArrowUpRight size={16} />
+              </a>
               <Link
                 href="/merge"
-                className="inline-flex items-center gap-2 bg-[#1677FF] hover:bg-[#2B86FF] text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-[0_0_18px_rgba(22,119,255,0.4)] hover:shadow-[0_0_24px_rgba(66,200,255,0.45)] transition-all"
+                className="inline-flex items-center gap-2 bg-[#060913] border border-[#7C3AED]/60 hover:border-[#38BDF8] text-[#F1F5F9] font-medium text-sm px-4 py-2.5 rounded-xl transition-all shadow-[0_0_14px_rgba(124,58,237,0.18)]"
               >
-                Open Merge Studio
-                <ArrowUpRight size={16} />
-              </Link>
-              <Link
-                href="/convert"
-                className="inline-flex items-center gap-2 bg-[#060913] border border-[#123E78] hover:border-[#1677FF] text-[#F1F5F9] font-medium text-sm px-4 py-2.5 rounded-xl transition-all"
-              >
-                Open Converter
+                Merge Files
               </Link>
             </div>
           </div>
@@ -119,15 +127,15 @@ export default function DashboardPage() {
           {/* Right highlights */}
           <div className="grid grid-cols-1 gap-2.5 lg:w-72">
             {[
-              { icon: Zap,    label: "Real Processing", desc: "PyMuPDF, pypdf, Pillow & LibreOffice" },
+              { icon: Zap,    label: "Real Processing",  desc: "PyMuPDF, pypdf, Pillow & LibreOffice" },
               { icon: Shield, label: "Magic-Byte Check", desc: "Validated uploads, 100 MB/file cap" },
-              { icon: Layers, label: "Cross-Platform",   desc: "Shared backend for Web & Android" },
+              { icon: Layers, label: "Cross-Platform",   desc: "Web & Android on shared FastAPI" },
             ].map(({ icon: Icon, label, desc }) => (
               <div
                 key={label}
                 className="flex items-start gap-3 bg-[#060913]/90 border border-[#123E78]/50 rounded-xl px-3.5 py-2.5"
               >
-                <Icon size={15} className="text-[#42C8FF] mt-0.5 flex-shrink-0" />
+                <Icon size={15} className="text-[#38BDF8] mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="text-xs font-semibold text-[#F1F5F9]">{label}</p>
                   <p className="text-[11px] text-[#7186A2]">{desc}</p>
@@ -136,20 +144,23 @@ export default function DashboardPage() {
             ))}
           </div>
         </div>
+        <span className="pointer-events-none select-none absolute bottom-2.5 right-4 text-[10px] font-mono text-[#7186A2]/60 tracking-widest">
+          呪術廻戦 · 01
+        </span>
       </section>
 
-      {/* 4 Tool Cards — matching Axiom Studia bottom 4 metric cards */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {TOOLS.map(({ code, href, icon: Icon, title, metric, description, accent }) => (
+      {/* 4 Tool Cards — with JJK kanji watermarks */}
+      <section id="tools" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {TOOLS.map(({ code, kanji, href, icon: Icon, title, metric, description, accent }) => (
           <Link href={href} key={href} className="group">
-            <Card className="p-5 h-full hover:bg-[#0E1A32] hover:border-[#1677FF]/80 hover:shadow-[0_0_20px_rgba(22,119,255,0.22)] transition-all duration-150 relative overflow-hidden">
-              <span className="absolute top-3 right-4 text-2xl font-mono font-bold text-[#123E78]/45 select-none">
-                {code}
+            <Card className="p-5 h-full hover:bg-[#0E1A32] hover:border-[#7C3AED]/70 hover:shadow-[0_0_20px_rgba(124,58,237,0.22)] transition-all duration-150 relative overflow-hidden">
+              <span className="absolute top-2 right-3.5 text-4xl font-bold text-[#123E78]/35 select-none pointer-events-none">
+                {kanji}
               </span>
               <div className="flex items-center gap-2 mb-3">
                 <Icon size={15} className={accent} />
                 <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8CA0BA]">
-                  {title}
+                  {code} · {title}
                 </span>
               </div>
               <p className="text-xl font-bold text-[#F1F5F9] tracking-tight">{metric}</p>
@@ -159,8 +170,8 @@ export default function DashboardPage() {
         ))}
       </section>
 
-      {/* Supported Formats Strip */}
-      <section className="bg-[#0A1120] border border-[#123E78]/55 rounded-xl px-5 py-4">
+      {/* Supported Formats & Brand Statement Strip */}
+      <section className="bg-[#0A1120] border border-[#123E78]/55 rounded-xl px-5 py-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#8CA0BA]">
             SUPPORTED INPUTS
@@ -175,6 +186,10 @@ export default function DashboardPage() {
               </span>
             ))}
           </div>
+        </div>
+        <div className="pt-2 border-t border-[#123E78]/35 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#7186A2]">
+          <span>{BRAND.name} — {BRAND.tagline}</span>
+          <span>Built by Aerone. Designed to bring every format into one seamless experience.</span>
         </div>
       </section>
     </div>

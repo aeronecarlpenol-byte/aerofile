@@ -1,5 +1,5 @@
 """
-UNIFILE Tests — conftest.py
+AEROFILE Tests — conftest.py
 """
 import pytest
 import asyncio
@@ -17,7 +17,7 @@ def client():
 @pytest.fixture
 def sample_txt(tmp_path):
     p = tmp_path / "sample.txt"
-    p.write_text("Hello from UNIFILE test!\nLine two.\nLine three.\n", encoding="utf-8")
+    p.write_text("Hello from AEROFILE test!\nLine two.\nLine three.\n", encoding="utf-8")
     return p
 
 @pytest.fixture

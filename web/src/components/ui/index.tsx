@@ -1,6 +1,7 @@
-// UNIFILE — Reusable UI components (Axiom Studia technical dark theme)
+// AEROFILE — Reusable UI components (Axiom Studia technical dark theme)
 "use client";
 import { cn } from "@/lib/utils";
+import { BRAND } from "@/lib/brand";
 import { Loader2 } from "lucide-react";
 
 // ─── Button ────────────────────────────────────────────────────────────────────
@@ -139,7 +140,7 @@ export function SectionHeader({
     <div className="flex items-start justify-between gap-4 mb-6">
       <div>
         <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#8CA0BA] mb-1">
-          UNIFILE WORKBENCH
+          {BRAND.name} WORKBENCH
         </p>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-[#F1F5F9] tracking-tight">{title}</h2>
         {subtitle && <p className="text-sm text-[#8CA0BA] mt-1">{subtitle}</p>}

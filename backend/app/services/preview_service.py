@@ -1,5 +1,5 @@
 """
-UNIFILE Backend — Preview Service
+AEROFILE Backend — Preview Service
 Renders page thumbnails using PyMuPDF and Pillow.
 """
 import io

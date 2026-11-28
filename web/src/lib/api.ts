@@ -1,5 +1,6 @@
-// UNIFILE — API Client
+// AEROFILE — API Client
 import axios from "axios";
+import { BRAND } from "@/lib/brand";
 import type {
   UploadResponse, SessionInfo, JobResult,
   MergeRequest, ConvertRequest, SplitRequest,
@@ -98,7 +99,7 @@ export async function triggerDownload(jobId: string, filename?: string): Promise
   const url = getDownloadUrl(jobId, filename);
   const a = document.createElement("a");
   a.href = url;
-  a.download = filename || "unifile-output";
+  a.download = filename || BRAND.defaultDownloadName;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

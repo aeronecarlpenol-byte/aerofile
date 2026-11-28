@@ -1,5 +1,5 @@
 """
-UNIFILE Backend — Preview Router
+AEROFILE Backend — Preview Router
 Generates page thumbnails for PDFs and images.
 """
 from fastapi import APIRouter, HTTPException

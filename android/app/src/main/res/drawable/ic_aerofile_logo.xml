@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <!-- Document body -->
+    <path
+        android:fillColor="#0A1120"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="2.4"
+        android:pathData="M10,4 H24 L32,12 V32 C32,34.2091 30.2091,36 28,36 H10 C7.79086,36 6,34.2091 6,32 V8 C6,5.79086 7.79086,4 10,4 Z" />
+    <!-- Folded corner -->
+    <path
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M24,4 V10 C24,11.1046 24.8954,12 26,12 H32" />
+    <!-- A + F Monogram -->
+    <path
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M12.5,29 L17.5,14 H20 L19,29 M14.5,23.5 H26.5 M19.5,17.5 H27.5" />
+</vector>

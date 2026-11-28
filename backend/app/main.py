@@ -1,7 +1,7 @@
 """
-UNIFILE Backend — FastAPI Application Entry Point
+AEROFILE Backend — FastAPI Application Entry Point
 Creator: Aerone Carl P. Peñol
-ONE PLATFORM. EVERY FILE.
+Simplifying Every Format.
 """
 import asyncio
 from contextlib import asynccontextmanager
@@ -39,20 +39,20 @@ async def _cleanup_loop():
         try:
             removed = await cleanup_expired_sessions()
             if removed:
-                print(f"[UNIFILE] Cleaned up {removed} expired session(s).")
+                print(f"[AEROFILE] Cleaned up {removed} expired session(s).")
         except Exception as e:
-            print(f"[UNIFILE] Cleanup error: {e}")
+            print(f"[AEROFILE] Cleanup error: {e}")
 
 
 # ─── App instance ──────────────────────────────────────────────────────────────
 
 app = FastAPI(
-    title="UNIFILE API",
+    title="AEROFILE API",
     description=(
-        "**UNIFILE — Unity of Files**\n\n"
+        "**AEROFILE — Simplifying Every Format.**\n\n"
         "Universal file management and conversion platform.\n\n"
         f"Creator: {settings.APP_CREATOR}  \n"
-        "Tagline: ONE PLATFORM. EVERY FILE."
+        "Tagline: Simplifying Every Format."
     ),
     version=settings.APP_VERSION,
     lifespan=lifespan,
@@ -100,10 +100,10 @@ app.include_router(export.router)
 @app.get("/", tags=["health"])
 async def root():
     return {
-        "app": "UNIFILE",
+        "app": "AEROFILE",
         "version": settings.APP_VERSION,
         "creator": settings.APP_CREATOR,
-        "tagline": "ONE PLATFORM. EVERY FILE.",
+        "tagline": "Simplifying Every Format.",
         "status": "running",
         "docs": "/docs",
     }

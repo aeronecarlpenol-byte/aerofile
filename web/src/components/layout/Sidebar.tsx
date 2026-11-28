@@ -4,9 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard, GitMerge, RefreshCw,
-  FileText, FolderOpen, Layers, Menu, X,
+  FileText, FolderOpen, Menu, X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { BRAND } from "@/lib/brand";
+import { AerofileLogo } from "@/components/ui/AerofileLogo";
 
 const NAV_GROUPS = [
   {
@@ -37,18 +39,16 @@ export function Sidebar() {
 
   const navContent = (
     <>
-      {/* Brand header — Axiom Studia style */}
+      {/* Brand header — AEROFILE monogram + Axiom Studia framing */}
       <div className="px-4 py-4 border-b border-[#123E78]/45 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-3" onClick={() => setMobileOpen(false)}>
-          <div className="w-8 h-8 rounded-lg bg-[#0A1120] border border-[#123E78] flex items-center justify-center shadow-[0_0_14px_rgba(22,119,255,0.28)]">
-            <Layers size={16} className="text-[#42C8FF]" />
-          </div>
+          <AerofileLogo size={32} className="drop-shadow-[0_0_12px_rgba(124,58,237,0.35)]" />
           <div>
             <h1 className="text-xs font-mono font-bold text-[#F1F5F9] tracking-[0.16em] uppercase">
-              UNIFILE
+              {BRAND.name}
             </h1>
-            <p className="text-[10px] font-mono text-[#7186A2] tracking-wider uppercase">
-              Unity of Files
+            <p className="text-[10px] font-mono text-[#7186A2] tracking-wide">
+              {BRAND.tagline}
             </p>
           </div>
         </Link>
@@ -62,13 +62,13 @@ export function Sidebar() {
         </button>
       </div>
 
-      {/* Tagline strip */}
+      {/* Cursed-energy telemetry strip */}
       <div className="px-4 pt-4">
         <div className="px-3 py-2 rounded-lg bg-[#0A1120] border border-[#123E78]/45 flex items-center justify-between">
-          <span className="text-[10px] font-mono tracking-[0.14em] text-[#8CA0BA] uppercase">
-            ONE PLATFORM. EVERY FILE.
+          <span className="text-[10px] font-mono tracking-[0.12em] text-[#8CA0BA] uppercase">
+            領域展開 · WORKBENCH
           </span>
-          <span className="w-1.5 h-1.5 rounded-full bg-[#42C8FF] shadow-[0_0_8px_#42C8FF]" />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]" />
         </div>
       </div>
 
@@ -77,7 +77,7 @@ export function Sidebar() {
         {NAV_GROUPS.map((group) => (
           <div key={group.label}>
             <p className="flex items-center gap-2 text-[10px] font-mono font-semibold text-[#7186A2] uppercase tracking-[0.16em] px-3 mb-2.5">
-              <span className="text-[#6366F1] text-[8px]">◆</span>
+              <span className="text-[#7C3AED] text-[8px]">◆</span>
               {group.label}
             </p>
             <div className="space-y-1">
@@ -91,11 +91,11 @@ export function Sidebar() {
                     className={cn(
                       "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150",
                       active
-                        ? "text-[#F1F5F9] bg-[#0E1A32]/90 border border-[#6366F1]/55 shadow-[0_0_16px_rgba(99,102,241,0.18)]"
+                        ? "text-[#F1F5F9] bg-[#0E1A32]/90 border border-[#7C3AED]/55 shadow-[0_0_16px_rgba(124,58,237,0.22)]"
                         : "text-[#8CA0BA] border border-transparent hover:text-[#F1F5F9] hover:bg-[#0A1120]"
                     )}
                   >
-                    <Icon size={16} className={active ? "text-[#42C8FF]" : "text-[#7186A2]"} />
+                    <Icon size={16} className={active ? "text-[#38BDF8]" : "text-[#7186A2]"} />
                     <span>{label}</span>
                   </Link>
                 );
@@ -108,7 +108,7 @@ export function Sidebar() {
       {/* Footer */}
       <div className="px-4 py-3.5 border-t border-[#123E78]/45">
         <p className="text-[11px] font-mono text-[#8CA0BA]">
-          Aerone Carl P. Peñol
+          {BRAND.attribution}
         </p>
         <p className="text-[10px] font-mono text-[#7186A2] mt-0.5 uppercase tracking-wider">
           No account · Auto-cleanup 1h
@@ -122,11 +122,9 @@ export function Sidebar() {
       {/* Mobile header */}
       <div className="md:hidden flex items-center justify-between px-4 py-3 bg-[#080B12] border-b border-[#123E78]/45">
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-[#0A1120] border border-[#123E78] flex items-center justify-center">
-            <Layers size={14} className="text-[#42C8FF]" />
-          </div>
+          <AerofileLogo size={28} />
           <span className="text-xs font-mono font-bold text-[#F1F5F9] tracking-[0.16em] uppercase">
-            UNIFILE
+            {BRAND.name}
           </span>
         </Link>
         <button

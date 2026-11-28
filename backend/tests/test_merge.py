@@ -1,5 +1,5 @@
 """
-UNIFILE Tests — Merge Service
+AEROFILE Tests — Merge Service
 """
 import io
 from PIL import Image
@@ -23,7 +23,7 @@ def _upload(client, files):
 def test_merge_png_txt(client):
     """Merge a PNG and a TXT into one PDF."""
     png = _png_bytes()
-    txt = b"This is a text file for UNIFILE merge test.\nSecond line."
+    txt = b"This is a text file for AEROFILE merge test.\nSecond line."
     sid, fids = _upload(client, [
         ("files", ("img.png", io.BytesIO(png), "image/png")),
         ("files", ("doc.txt", io.BytesIO(txt), "text/plain")),

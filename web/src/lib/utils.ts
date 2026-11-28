@@ -1,4 +1,4 @@
-// UNIFILE — Utility helpers
+// AEROFILE — Utility helpers
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { FILE_TYPE_COLORS } from "@/types";

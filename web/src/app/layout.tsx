@@ -3,10 +3,12 @@ import "./globals.css";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Toaster } from "react-hot-toast";
 
+import { BRAND } from "@/lib/brand";
+
 export const metadata: Metadata = {
-  title: "UNIFILE — Unity of Files",
-  description: "ONE PLATFORM. EVERY FILE. Universal file management and conversion by Aerone Carl P. Peñol.",
-  icons: { icon: "/favicon.ico" },
+  title: BRAND.metadata.title,
+  description: BRAND.metadata.description,
+  icons: { icon: BRAND.assets.favicon },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

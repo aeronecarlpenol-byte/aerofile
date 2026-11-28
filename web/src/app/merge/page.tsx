@@ -1,4 +1,4 @@
-// UNIFILE — Universal Merge Studio
+// AEROFILE — Merge Studio
 "use client";
 import { useState, useCallback } from "react";
 import {
@@ -139,7 +139,7 @@ export default function MergePage() {
   return (
     <div className="p-8 max-w-5xl mx-auto space-y-8 animate-fade-in">
       <SectionHeader
-        title="Universal Merge Studio"
+        title="Merge Studio"
         subtitle="Combine any mix of PDF, images, documents, and text files into one PDF."
         action={
           <Badge color="purple">

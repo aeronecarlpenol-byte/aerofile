@@ -1,4 +1,4 @@
-// UNIFILE — TypeScript type definitions
+// AEROFILE — TypeScript type definitions
 
 export type FileType =
   | "pdf" | "png" | "jpg" | "jpeg" | "webp"
