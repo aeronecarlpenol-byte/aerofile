@@ -17,7 +17,7 @@ const TOOLS = [
     icon: GitMerge,
     title: "UNIVERSAL MERGE",
     metric: "Multi-format",
-    description: "Combine PNG, JPG, PDF, DOCX, PPTX, TXT into one PDF.",
+    description: "Merge PNG, JPG, PDF, DOCX, TXT into one PDF.",
     accent: "text-[#D3BEF5]",
   },
   {
@@ -27,7 +27,7 @@ const TOOLS = [
     icon: RefreshCw,
     title: "CONVERTER",
     metric: "PDF · PNG · JPG",
-    description: "Convert images, text, and documents cleanly.",
+    description: "Convert between images, documents & data.",
     accent: "text-[#B9A0E6]",
   },
   {
@@ -37,7 +37,7 @@ const TOOLS = [
     icon: FileText,
     title: "PDF TOOLS",
     metric: "4 operations",
-    description: "Rotate, delete pages, split, and compress PDFs.",
+    description: "Rotate, delete, split & compress PDFs.",
     accent: "text-[#A78BFA]",
   },
   {
@@ -47,7 +47,7 @@ const TOOLS = [
     icon: Wrench,
     title: "IMAGE & DATA",
     metric: "100% Local",
-    description: "Compress, resize, crop, rotate images & format JSON/CSV/TSV/XML.",
+    description: "Resize, crop, rotate images. Format JSON/CSV/XML.",
     accent: "text-[#34D399]",
   },
   {
@@ -57,7 +57,7 @@ const TOOLS = [
     icon: ScanText,
     title: "OCR EXTRACT",
     metric: "Tesseract.js",
-    description: "Extract text from images locally in your browser.",
+    description: "Extract text from images — runs in your browser.",
     accent: "text-[#D3BEF5]",
   },
   {
@@ -67,7 +67,7 @@ const TOOLS = [
     icon: Compass,
     title: "DIRECTORY",
     metric: "Live Matrix",
-    description: "Search all genuinely supported conversion pairs by extension.",
+    description: "Browse all supported conversion pairs.",
     accent: "text-[#B9A0E6]",
   },
   {
@@ -77,7 +77,7 @@ const TOOLS = [
     icon: FolderOpen,
     title: "FILE MANAGER",
     metric: "1h session",
-    description: "Inspect uploads, preview pages, and export outputs.",
+    description: "Preview uploads & export outputs.",
     accent: "text-[#A78BFA]",
   },
 ];
@@ -97,14 +97,11 @@ export default function DashboardPage() {
         <div className="flex items-start gap-3">
           <AerofileLogo size={38} className="mt-0.5 flex-shrink-0 drop-shadow-[0_0_16px_rgba(124,58,237,0.4)]" />
           <div className="min-w-0">
-            <p className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em] text-[#C5C0CA]">
-              {BRAND.category}
-            </p>
             <h1 className="text-2xl sm:text-4xl font-extrabold text-[#F6F3EF] tracking-tight mt-0.5">
               {BRAND.name}
             </h1>
             <p className="text-xs sm:text-sm text-[#C5C0CA] mt-1">
-              {BRAND.tagline} • {BRAND.attribution}
+              {BRAND.tagline}
             </p>
           </div>
         </div>
@@ -130,14 +127,11 @@ export default function DashboardPage() {
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div className="max-w-xl">
             <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#A78BFA]">
-              領域展開 · {BRAND.tagline}
+              領域展開
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F6F3EF] tracking-tight mt-2">
               {BRAND.tagline}
             </h2>
-            <p className="text-sm text-[#C5C0CA] mt-2.5 leading-relaxed">
-              {BRAND.description}
-            </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
                 href="#tools"
@@ -156,21 +150,18 @@ export default function DashboardPage() {
           </div>
 
           {/* Right highlights */}
-          <div className="grid grid-cols-1 gap-2.5 lg:w-72">
+          <div className="grid grid-cols-1 gap-2.5 lg:w-64">
             {[
-              { icon: Zap,    label: "Real Processing",  desc: "PyMuPDF, pypdf, Pillow & LibreOffice" },
-              { icon: Shield, label: "Magic-Byte Check", desc: "Validated uploads, 100 MB/file cap" },
-              { icon: Layers, label: "Cross-Platform",   desc: "Web & Android on shared FastAPI" },
-            ].map(({ icon: Icon, label, desc }) => (
+              { icon: Zap,    label: "Real Processing"  },
+              { icon: Shield, label: "Magic-Byte Validation" },
+              { icon: Layers, label: "Web & Android"   },
+            ].map(({ icon: Icon, label }) => (
               <div
                 key={label}
-                className="flex items-start gap-3 bg-[#09090B]/90 border border-[#37333E]/50 rounded-xl px-3.5 py-2.5"
+                className="flex items-center gap-3 bg-[#09090B]/90 border border-[#37333E]/50 rounded-xl px-3.5 py-2.5"
               >
-                <Icon size={15} className="text-[#D3BEF5] mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="text-xs font-semibold text-[#F6F3EF]">{label}</p>
-                  <p className="text-[11px] text-[#A39BA9]">{desc}</p>
-                </div>
+                <Icon size={14} className="text-[#D3BEF5] flex-shrink-0" />
+                <p className="text-xs font-semibold text-[#F6F3EF]">{label}</p>
               </div>
             ))}
           </div>
@@ -220,7 +211,7 @@ export default function DashboardPage() {
         </div>
         <div className="pt-2 border-t border-[#37333E]/35 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#A39BA9]">
           <span>{BRAND.name} — {BRAND.tagline}</span>
-          <span>Built by Aerone. Designed to bring every format into one seamless experience.</span>
+          <span>By {BRAND.creator}</span>
         </div>
       </section>
     </div>
