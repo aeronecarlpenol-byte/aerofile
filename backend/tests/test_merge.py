@@ -21,7 +21,7 @@ def _upload(client, files):
 
 
 def test_merge_png_txt(client):
-    """Merge a PNG and a TXT into one PDF."""
+    """Incompatible formats (PNG and TXT) are rejected by the Universal Merge Engine."""
     png = _png_bytes()
     txt = b"This is a text file for AEROFILE merge test.\nSecond line."
     sid, fids = _upload(client, [
@@ -36,12 +36,8 @@ def test_merge_png_txt(client):
         "deleted_pages": [],
         "output_format": "pdf",
     })
-    assert r.status_code == 200, r.text
-    data = r.json()
-    assert data["output_format"] == "pdf"
-    assert data["page_count"] >= 2
-    assert "job_id" in data
-    assert data["download_url"].startswith("/api/download/")
+    assert r.status_code == 422, r.text
+    assert "cannot be merged together" in r.json()["detail"]
 
 
 def test_merge_download(client):

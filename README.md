@@ -55,4 +55,13 @@ Set `NEXT_PUBLIC_API_URL` in `web/.env.local` if pointing to a remote backend.
 - **Product Name:** AEROFILE
 - **Tagline:** Simplifying Every Format.
 - **Creator:** Aerone Carl P. Peñol
-- **Palette:** Deep Navy (`#0A1120`), Background (`#05060A`), Electric Purple (`#7C3AED`), Electric Blue (`#1677FF`), Soft Blue (`#38BDF8`)
+- **Palette:** Ink Black (`#080809`), Card Surface (`#111113`), Cursed Violet (`#B9A0E6`), Violet Focus (`#D3BEF5`), Border (`#37333E`)
+- **Fonts:** Inter (sans-serif), JetBrains Mono (monospace)
+- **Aesthetic:** Jujutsu Kaisen × Alice in Borderland — technical dark UI, `領域展開` energy, `◆` section markers
+
+---
+
+## Repository
+
+- **GitHub:** [aeronecarlpenol-byte/aerofile](https://github.com/aeronecarlpenol-byte/aerofile)
+- **Live (Vercel):** Deployed automatically on push to `main`

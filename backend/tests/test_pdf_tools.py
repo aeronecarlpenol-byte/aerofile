@@ -2,8 +2,10 @@
 AEROFILE Tests — PDF Tools (rotate, delete, split, compress)
 """
 import io
+import pytest
 from PIL import Image
-import fitz
+
+fitz = pytest.importorskip("fitz", reason="PyMuPDF (fitz) not installed — skipping PDF-tools tests")
 
 
 def _make_pdf_bytes(pages=3):

@@ -59,7 +59,8 @@ def test_txt_to_pdf(client):
 
 def test_pdf_to_png(client):
     """Convert a PDF page to a PNG image."""
-    import fitz
+    import pytest
+    fitz = pytest.importorskip("fitz", reason="PyMuPDF (fitz) not installed")
     doc = fitz.open()
     page = doc.new_page()
     page.insert_text((50, 50), "AEROFILE PDF→PNG test", fontsize=20)
