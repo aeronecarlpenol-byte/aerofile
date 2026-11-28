@@ -2,7 +2,7 @@
 "use client";
 import Link from "next/link";
 import {
-  GitMerge, RefreshCw, FileText, FolderOpen,
+  GitMerge, RefreshCw, FileText,
   ArrowUpRight, Shield, Zap, Layers, Wrench, ScanText, Compass,
 } from "lucide-react";
 import { Card } from "@/components/ui";
@@ -69,16 +69,6 @@ const TOOLS = [
     metric: "Live Matrix",
     description: "Browse all supported conversion pairs.",
     accent: "text-[#B9A0E6]",
-  },
-  {
-    code: "07",
-    kanji: "管",
-    href: "/files",
-    icon: FolderOpen,
-    title: "FILE MANAGER",
-    metric: "1h session",
-    description: "Preview uploads & export outputs.",
-    accent: "text-[#A78BFA]",
   },
 ];
 

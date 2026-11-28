@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard, GitMerge, RefreshCw,
-  FileText, FolderOpen, Menu, X, Wrench, ScanText, Compass,
+  FileText, Menu, X, Wrench, ScanText, Compass,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BRAND } from "@/lib/brand";
@@ -28,10 +28,9 @@ const NAV_GROUPS = [
     ],
   },
   {
-    label: "DISCOVERY & STORAGE",
+    label: "DISCOVERY",
     items: [
       { href: "/directory", icon: Compass,    label: "Format Directory" },
-      { href: "/files",     icon: FolderOpen, label: "File Manager"     },
     ],
   },
 ];
@@ -160,7 +159,7 @@ export function Sidebar() {
           { href: "/merge", icon: GitMerge, label: "Merge" },
           { href: "/convert", icon: RefreshCw, label: "Convert" },
           { href: "/pdf-tools", icon: FileText, label: "PDF" },
-          { href: "/files", icon: FolderOpen, label: "Files" },
+          { href: "/tools", icon: Wrench, label: "Tools" },
         ].map(({ href, icon: Icon, label }) => {
           const active = pathname === href || (href !== "/" && pathname.startsWith(href));
           return (
