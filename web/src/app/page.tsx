@@ -1,145 +1,181 @@
-// UNIFILE — Dashboard Page
+// UNIFILE — Dashboard Page (Axiom Studia aesthetic)
 "use client";
 import Link from "next/link";
 import {
   GitMerge, RefreshCw, FileText, FolderOpen,
-  ArrowRight, Zap, Shield, Layers,
+  ArrowUpRight, Shield, Zap, Layers,
 } from "lucide-react";
-import { Card, Badge } from "@/components/ui";
+import { Card } from "@/components/ui";
 
 const TOOLS = [
   {
+    code: "01",
     href: "/merge",
     icon: GitMerge,
-    title: "Universal Merge",
-    description: "Combine PNG, JPG, PDF, DOCX, PPTX, TXT and more into a single PDF.",
-    badge: "Core Feature",
-    badgeColor: "purple" as const,
-    gradient: "from-violet-600/20 to-purple-600/10",
-    iconColor: "text-violet-400",
+    title: "UNIVERSAL MERGE",
+    metric: "Multi-format",
+    description: "Combine PNG, JPG, PDF, DOCX, PPTX, TXT into one PDF.",
+    accent: "text-[#42C8FF]",
   },
   {
+    code: "02",
     href: "/convert",
     icon: RefreshCw,
-    title: "Converter",
-    description: "Convert files between formats: image to PDF, PDF to image, text to PDF.",
-    badge: "Popular",
-    badgeColor: "blue" as const,
-    gradient: "from-blue-600/20 to-cyan-600/10",
-    iconColor: "text-blue-400",
+    title: "CONVERTER",
+    metric: "PDF · PNG · JPG",
+    description: "Convert images, text, and documents cleanly.",
+    accent: "text-[#1677FF]",
   },
   {
+    code: "03",
     href: "/pdf-tools",
     icon: FileText,
-    title: "PDF Tools",
-    description: "Rotate pages, delete pages, split, compress, and more.",
-    badge: "PDF",
-    badgeColor: "orange" as const,
-    gradient: "from-orange-600/15 to-red-600/10",
-    iconColor: "text-orange-400",
+    title: "PDF TOOLS",
+    metric: "4 operations",
+    description: "Rotate, delete pages, split, and compress PDFs.",
+    accent: "text-[#A5B4FC]",
   },
   {
+    code: "04",
     href: "/files",
     icon: FolderOpen,
-    title: "File Manager",
-    description: "Manage your uploaded files, preview documents, and export results.",
-    badge: "Manager",
-    badgeColor: "green" as const,
-    gradient: "from-emerald-600/15 to-teal-600/10",
-    iconColor: "text-emerald-400",
+    title: "FILE MANAGER",
+    metric: "1h session",
+    description: "Inspect uploads, preview pages, and export outputs.",
+    accent: "text-[#34D399]",
   },
 ];
 
-const FEATURES = [
-  { icon: Zap,    text: "Real conversions — no extension renaming" },
-  { icon: Shield, text: "Files deleted after 1 hour automatically" },
-  { icon: Layers, text: "No account required, no login wall"       },
+const FORMATS = [
+  "PDF", "PNG", "JPG", "JPEG", "WEBP", "BMP",
+  "TIFF", "GIF", "DOCX", "DOC", "PPTX", "PPT", "TXT", "RTF",
 ];
-
-const FORMATS = ["PDF", "PNG", "JPG", "JPEG", "WEBP", "BMP", "TIFF", "GIF", "DOCX", "DOC", "PPTX", "PPT", "TXT", "RTF"];
 
 export default function DashboardPage() {
   return (
-    <div className="p-8 max-w-6xl mx-auto space-y-10 animate-fade-in">
+    <div className="p-6 sm:p-8 max-w-6xl mx-auto space-y-6 animate-fade-in">
 
-      {/* Hero */}
-      <section className="pt-4">
-        <div className="mb-2">
-          <Badge color="purple">v1.0</Badge>
+      {/* Top Header Row — Axiom Studia style */}
+      <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+        <div>
+          <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8CA0BA]">
+            ONE PLATFORM · EVERY FILE
+          </p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#F1F5F9] tracking-tight mt-1">
+            UNIFILE
+          </h1>
+          <p className="text-xs sm:text-sm text-[#8CA0BA] mt-1">
+            Unity of Files • Shared FastAPI Engine • Created by Aerone Carl P. Peñol
+          </p>
         </div>
-        <h1 className="text-5xl font-extrabold text-slate-100 leading-tight">
-          <span className="gradient-text">UNIFILE</span>
-        </h1>
-        <p className="text-xl text-slate-400 mt-2 font-medium">
-          ONE PLATFORM. <span className="text-violet-400">EVERY FILE.</span>
-        </p>
-        <p className="text-slate-500 text-sm mt-3 max-w-xl">
-          Universal file management and conversion — merge, convert, rotate, split, compress.
-          No account required. Created by{" "}
-          <span className="text-slate-300 font-medium">Aerone Carl P. Peñol</span>.
-        </p>
 
-        {/* Quick feature list */}
-        <div className="flex flex-wrap gap-4 mt-5">
-          {FEATURES.map(({ icon: Icon, text }) => (
-            <div key={text} className="flex items-center gap-2 text-sm text-slate-400">
-              <Icon size={14} className="text-violet-400 flex-shrink-0" />
-              <span>{text}</span>
+        {/* Right Telemetry Card */}
+        <div className="bg-[#0A1120] border border-[#123E78]/65 rounded-xl px-4 py-3 text-right min-w-[190px]">
+          <p className="text-[11px] font-mono text-[#8CA0BA]">Universal Engine v1.0</p>
+          <p className="text-lg font-mono font-bold text-[#F1F5F9] tracking-tight mt-0.5">
+            14+ FORMATS
+          </p>
+          <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#42C8FF] mt-0.5">
+            ● SYSTEM ACTIVE
+          </p>
+        </div>
+      </header>
+
+      {/* Main Feature Hero Panel — matching Axiom Studia "Lock in" card */}
+      <section className="bg-[#0A1120] border border-[#123E78]/65 rounded-xl p-6 sm:p-8 relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute -right-24 -top-24 w-72 h-72 rounded-full opacity-20 blur-3xl"
+          style={{ background: "radial-gradient(circle, #1677FF, transparent 70%)" }}
+        />
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div className="max-w-xl">
+            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8CA0BA]">
+              UNIFIED WORKSPACE · NO LOGIN WALL
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F1F5F9] tracking-tight mt-2">
+              Merge &amp; Convert
+            </h2>
+            <p className="text-sm text-[#8CA0BA] mt-2 leading-relaxed">
+              Combine documents, presentations, images, and text into one PDF—with real file
+              conversion, page previews, rotation, splitting, and automatic 1-hour cleanup.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <Link
+                href="/merge"
+                className="inline-flex items-center gap-2 bg-[#1677FF] hover:bg-[#2B86FF] text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-[0_0_18px_rgba(22,119,255,0.4)] hover:shadow-[0_0_24px_rgba(66,200,255,0.45)] transition-all"
+              >
+                Open Merge Studio
+                <ArrowUpRight size={16} />
+              </Link>
+              <Link
+                href="/convert"
+                className="inline-flex items-center gap-2 bg-[#060913] border border-[#123E78] hover:border-[#1677FF] text-[#F1F5F9] font-medium text-sm px-4 py-2.5 rounded-xl transition-all"
+              >
+                Open Converter
+              </Link>
             </div>
-          ))}
-        </div>
-      </section>
+          </div>
 
-      {/* Tool Cards */}
-      <section>
-        <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-4">Tools</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {TOOLS.map(({ href, icon: Icon, title, description, badge, badgeColor, gradient, iconColor }) => (
-            <Link href={href} key={href} className="group">
-              <Card className={`p-6 bg-gradient-to-br ${gradient} hover:scale-[1.01] hover:shadow-glow transition-all duration-200 cursor-pointer`}>
-                <div className="flex items-start justify-between mb-4">
-                  <div className="w-11 h-11 rounded-xl bg-surface border border-surface-border flex items-center justify-center">
-                    <Icon size={22} className={iconColor} />
-                  </div>
-                  <Badge color={badgeColor}>{badge}</Badge>
+          {/* Right highlights */}
+          <div className="grid grid-cols-1 gap-2.5 lg:w-72">
+            {[
+              { icon: Zap,    label: "Real Processing", desc: "PyMuPDF, pypdf, Pillow & LibreOffice" },
+              { icon: Shield, label: "Magic-Byte Check", desc: "Validated uploads, 100 MB/file cap" },
+              { icon: Layers, label: "Cross-Platform",   desc: "Shared backend for Web & Android" },
+            ].map(({ icon: Icon, label, desc }) => (
+              <div
+                key={label}
+                className="flex items-start gap-3 bg-[#060913]/90 border border-[#123E78]/50 rounded-xl px-3.5 py-2.5"
+              >
+                <Icon size={15} className="text-[#42C8FF] mt-0.5 flex-shrink-0" />
+                <div>
+                  <p className="text-xs font-semibold text-[#F1F5F9]">{label}</p>
+                  <p className="text-[11px] text-[#7186A2]">{desc}</p>
                 </div>
-                <h3 className="font-bold text-slate-100 text-lg">{title}</h3>
-                <p className="text-slate-400 text-sm mt-1 leading-relaxed">{description}</p>
-                <div className="flex items-center gap-1 mt-4 text-xs font-medium text-slate-500 group-hover:text-violet-400 transition-colors">
-                  Open tool <ArrowRight size={12} />
-                </div>
-              </Card>
-            </Link>
-          ))}
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Supported Formats */}
-      <section>
-        <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-4">Supported Formats</h2>
-        <div className="flex flex-wrap gap-2">
-          {FORMATS.map((fmt) => (
-            <span
-              key={fmt}
-              className="text-xs font-mono bg-surface-card border border-surface-border text-slate-300 px-3 py-1 rounded-lg"
-            >
-              .{fmt.toLowerCase()}
-            </span>
-          ))}
-        </div>
+      {/* 4 Tool Cards — matching Axiom Studia bottom 4 metric cards */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {TOOLS.map(({ code, href, icon: Icon, title, metric, description, accent }) => (
+          <Link href={href} key={href} className="group">
+            <Card className="p-5 h-full hover:bg-[#0E1A32] hover:border-[#1677FF]/80 hover:shadow-[0_0_20px_rgba(22,119,255,0.22)] transition-all duration-150 relative overflow-hidden">
+              <span className="absolute top-3 right-4 text-2xl font-mono font-bold text-[#123E78]/45 select-none">
+                {code}
+              </span>
+              <div className="flex items-center gap-2 mb-3">
+                <Icon size={15} className={accent} />
+                <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8CA0BA]">
+                  {title}
+                </span>
+              </div>
+              <p className="text-xl font-bold text-[#F1F5F9] tracking-tight">{metric}</p>
+              <p className="text-xs text-[#7186A2] mt-1.5 leading-relaxed">{description}</p>
+            </Card>
+          </Link>
+        ))}
       </section>
 
-      {/* CTA */}
-      <section className="bg-gradient-brand rounded-2xl p-8 text-center shadow-glow">
-        <h2 className="text-2xl font-bold text-white mb-2">Ready to merge your first files?</h2>
-        <p className="text-violet-200 text-sm mb-6">Combine any file format into a single PDF in seconds.</p>
-        <Link
-          href="/merge"
-          className="inline-flex items-center gap-2 bg-white text-violet-700 font-bold px-7 py-3 rounded-xl hover:bg-violet-50 transition-colors shadow-lg"
-        >
-          <GitMerge size={18} />
-          Open Merge Studio
-        </Link>
+      {/* Supported Formats Strip */}
+      <section className="bg-[#0A1120] border border-[#123E78]/55 rounded-xl px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#8CA0BA]">
+            SUPPORTED INPUTS
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {FORMATS.map((fmt) => (
+              <span
+                key={fmt}
+                className="text-[11px] font-mono bg-[#060913] border border-[#123E78]/60 text-[#8CA0BA] px-2.5 py-0.5 rounded-md"
+              >
+                .{fmt.toLowerCase()}
+              </span>
+            ))}
+          </div>
+        </div>
       </section>
     </div>
   );

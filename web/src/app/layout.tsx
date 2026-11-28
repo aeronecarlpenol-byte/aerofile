@@ -14,14 +14,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className="dark">
       <head>
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="bg-surface text-slate-100 antialiased">
-        <div className="flex h-screen overflow-hidden">
+      <body className="bg-[#05060A] text-[#F1F5F9] antialiased">
+        <div className="flex flex-col md:flex-row h-screen overflow-hidden">
           <Sidebar />
-          <main className="flex-1 overflow-y-auto">
+          <main className="flex-1 overflow-y-auto bg-[#05060A]">
             {children}
           </main>
         </div>
@@ -29,14 +29,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           position="bottom-right"
           toastOptions={{
             style: {
-              background: "#1e293b",
-              color: "#f1f5f9",
-              border: "1px solid #2d3f5a",
-              borderRadius: "12px",
-              fontSize: "14px",
+              background: "#0A1120",
+              color: "#F1F5F9",
+              border: "1px solid #123E78",
+              borderRadius: "10px",
+              fontSize: "13px",
+              fontFamily: "Inter, sans-serif",
             },
-            success: { iconTheme: { primary: "#7c3aed", secondary: "#fff" } },
-            error:   { iconTheme: { primary: "#ef4444", secondary: "#fff" } },
+            success: { iconTheme: { primary: "#42C8FF", secondary: "#05060A" } },
+            error:   { iconTheme: { primary: "#EF4444", secondary: "#F1F5F9" } },
           }}
         />
       </body>

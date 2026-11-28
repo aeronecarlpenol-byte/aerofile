@@ -28,10 +28,10 @@ function QueueItem({ item, onRemove }: { item: UploadQueueItem; onRemove?: (id: 
 
   return (
     <div className={cn(
-      "flex items-center gap-3 bg-surface-card border border-surface-border rounded-xl px-4 py-3",
+      "flex items-center gap-3 bg-[#060913] border border-[#123E78]/65 rounded-xl px-4 py-3",
       "transition-all duration-200",
-      item.status === "error" && "border-red-500/30 bg-red-500/5",
-      item.status === "done" && "border-emerald-500/20",
+      item.status === "error" && "border-[#EF4444]/40 bg-[#EF4444]/5",
+      item.status === "done" && "border-[#10B981]/35",
     )}>
       {/* File icon */}
       <div

@@ -36,31 +36,31 @@ export function DropZone({ onFiles, disabled, className, compact }: DropZoneProp
       <div
         {...getRootProps()}
         className={cn(
-          "border-2 border-dashed rounded-2xl transition-all duration-300 cursor-pointer",
-          "border-surface-border hover:border-violet-500/60 hover:bg-violet-500/5",
-          isDragActive && "border-violet-500 bg-violet-500/10 scale-[1.01]",
+          "border-2 border-dashed rounded-xl transition-all duration-200 cursor-pointer bg-[#060913]/70",
+          "border-[#123E78]/70 hover:border-[#1677FF] hover:bg-[#0E1A32]/50",
+          isDragActive && "border-[#42C8FF] bg-[#1677FF]/10 scale-[1.01]",
           disabled && "opacity-40 cursor-not-allowed pointer-events-none",
-          compact ? "p-6" : "p-12"
+          compact ? "p-6" : "p-10"
         )}
       >
         <input {...getInputProps()} />
         <div className="flex flex-col items-center gap-3 text-center">
           <div className={cn(
-            "rounded-2xl border border-surface-border flex items-center justify-center",
+            "rounded-xl border border-[#123E78] flex items-center justify-center",
             "transition-colors",
-            isDragActive ? "bg-violet-500/20 border-violet-500/50 text-violet-400" : "bg-surface-card text-slate-500",
-            compact ? "w-12 h-12" : "w-16 h-16"
+            isDragActive ? "bg-[#1677FF]/20 border-[#42C8FF] text-[#42C8FF]" : "bg-[#0A1120] text-[#42C8FF]",
+            compact ? "w-11 h-11" : "w-14 h-14"
           )}>
-            <Upload size={compact ? 20 : 28} />
+            <Upload size={compact ? 18 : 24} />
           </div>
           {!compact && (
             <>
               <div>
-                <p className="text-slate-200 font-semibold text-lg">
+                <p className="text-[#F1F5F9] font-semibold text-base">
                   {isDragActive ? "Drop files here" : "Drag & drop files"}
                 </p>
-                <p className="text-slate-400 text-sm mt-1">
-                  or <span className="text-violet-400 font-medium">click to browse</span>
+                <p className="text-[#8CA0BA] text-sm mt-1">
+                  or <span className="text-[#42C8FF] font-medium">click to browse</span>
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5 justify-center max-w-sm">
