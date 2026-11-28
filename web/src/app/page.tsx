@@ -59,17 +59,17 @@ const FORMATS = [
 
 export default function DashboardPage() {
   return (
-    <div className="p-6 sm:p-8 max-w-6xl mx-auto space-y-6 animate-fade-in">
+    <div className="p-4 sm:p-6 md:p-8 max-w-6xl mx-auto space-y-6 animate-fade-in">
 
       {/* Top Header Row — Axiom Studia style */}
       <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-        <div className="flex items-start gap-3.5">
-          <AerofileLogo size={42} className="mt-1 hidden sm:block drop-shadow-[0_0_16px_rgba(124,58,237,0.4)]" />
-          <div>
-            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8CA0BA]">
+        <div className="flex items-start gap-3">
+          <AerofileLogo size={38} className="mt-0.5 flex-shrink-0 drop-shadow-[0_0_16px_rgba(124,58,237,0.4)]" />
+          <div className="min-w-0">
+            <p className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em] text-[#8CA0BA]">
               {BRAND.category}
             </p>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-[#F1F5F9] tracking-tight mt-1">
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-[#F1F5F9] tracking-tight mt-0.5">
               {BRAND.name}
             </h1>
             <p className="text-xs sm:text-sm text-[#8CA0BA] mt-1">
@@ -79,7 +79,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Right Telemetry Card */}
-        <div className="bg-[#0A1120] border border-[#123E78]/65 rounded-xl px-4 py-3 text-right min-w-[196px]">
+        <div className="bg-[#0A1120] border border-[#123E78]/65 rounded-xl px-4 py-3 text-left sm:text-right w-full sm:w-auto sm:min-w-[196px]">
           <p className="text-[11px] font-mono text-[#8CA0BA]">Engine v{BRAND.version}</p>
           <p className="text-lg font-mono font-bold text-[#F1F5F9] tracking-tight mt-0.5">
             14+ FORMATS

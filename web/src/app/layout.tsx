@@ -29,9 +29,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`dark ${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="bg-[#05060A] text-[#F1F5F9] font-sans antialiased">
-        <div className="flex flex-col md:flex-row h-screen overflow-hidden">
+        <div className="flex flex-col md:flex-row min-h-dvh md:h-screen md:overflow-hidden">
           <Sidebar />
-          <main className="flex-1 overflow-y-auto bg-[#05060A]">
+          <main className="flex-1 overflow-y-auto bg-[#05060A] pb-20 md:pb-0">
             {children}
           </main>
         </div>

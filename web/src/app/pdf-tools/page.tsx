@@ -96,7 +96,7 @@ export default function PdfToolsPage() {
   };
 
   return (
-    <div className="p-8 max-w-3xl mx-auto space-y-8 animate-fade-in">
+    <div className="p-4 sm:p-6 md:p-8 max-w-3xl mx-auto space-y-6 sm:space-y-8 animate-fade-in">
       <SectionHeader
         title="PDF Tools"
         subtitle="Rotate, delete pages, split, and compress PDF files."

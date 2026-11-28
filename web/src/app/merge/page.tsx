@@ -235,7 +235,7 @@ export default function MergePage() {
   const canMerge = Boolean(filesList.length > 0 && validation?.valid && !merging && !validating);
 
   return (
-    <div className="p-6 md:p-8 max-w-5xl mx-auto space-y-6 animate-fade-in">
+    <div className="p-4 sm:p-6 md:p-8 max-w-5xl mx-auto space-y-5 sm:space-y-6 animate-fade-in">
       <SectionHeader
         title="Universal Merge Engine"
         subtitle="Format-aware merging that preserves structure, quality, and order across compatible files."
@@ -482,6 +482,7 @@ export default function MergePage() {
           <div className="flex items-center justify-end gap-3">
             <Button
               size="lg"
+              className="w-full sm:w-auto"
               loading={merging}
               disabled={!canMerge}
               onClick={handleMerge}
@@ -515,12 +516,13 @@ export default function MergePage() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2.5">
-              <Button variant="secondary" size="sm" onClick={clearQueue} icon={<RotateCcw size={14} />}>
+            <div className="flex flex-col sm:flex-row w-full sm:w-auto items-stretch sm:items-center gap-2.5">
+              <Button variant="secondary" size="sm" className="w-full sm:w-auto" onClick={clearQueue} icon={<RotateCcw size={14} />}>
                 Merge Again
               </Button>
               <Button
                 size="md"
+                className="w-full sm:w-auto"
                 onClick={() => triggerDownload(result.job_id, result.output_filename)}
                 icon={<Download size={15} />}
               >
@@ -572,7 +574,7 @@ function SortableMergeRow({
       ref={setNodeRef}
       style={style}
       className={cn(
-        "flex items-center gap-3 p-3.5 rounded-xl bg-[#0A1120] border transition-colors",
+        "flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 p-3 sm:p-3.5 rounded-xl bg-[#0A1120] border transition-colors",
         selected ? "border-[#42C8FF]/60" : "border-[#123E78]/60",
         isDragging && "opacity-60 shadow-glow"
       )}
@@ -582,13 +584,13 @@ function SortableMergeRow({
         checked={selected}
         onChange={onToggleSelect}
         aria-label={`Select ${file.original_name}`}
-        className="accent-[#1677FF] cursor-pointer"
+        className="accent-[#1677FF] cursor-pointer w-4 h-4"
       />
 
       <button
         {...attributes}
         {...listeners}
-        className="text-[#8CA0BA] hover:text-[#F1F5F9] cursor-grab active:cursor-grabbing p-1"
+        className="text-[#8CA0BA] hover:text-[#F1F5F9] cursor-grab active:cursor-grabbing p-1.5 touch-none"
         title="Drag to reorder"
       >
         <GripVertical size={16} />
@@ -609,38 +611,38 @@ function SortableMergeRow({
         {file.detected_type}
       </span>
 
-      <div className="flex-1 min-w-0">
+      <div className="flex items-center gap-1 ml-auto sm:order-last">
+        <button
+          onClick={onMoveUp}
+          disabled={index === 0}
+          className="p-2 rounded-lg text-[#8CA0BA] hover:text-[#F1F5F9] hover:bg-[#0E1A32] disabled:opacity-30"
+          title="Move up"
+        >
+          <ArrowUp size={15} />
+        </button>
+        <button
+          onClick={onMoveDown}
+          disabled={index === total - 1}
+          className="p-2 rounded-lg text-[#8CA0BA] hover:text-[#F1F5F9] hover:bg-[#0E1A32] disabled:opacity-30"
+          title="Move down"
+        >
+          <ArrowDown size={15} />
+        </button>
+        <button
+          onClick={onRemove}
+          className="p-2 rounded-lg text-[#8CA0BA] hover:text-red-400 hover:bg-red-500/10"
+          title="Remove file"
+        >
+          <Trash2 size={15} />
+        </button>
+      </div>
+
+      <div className="w-full sm:w-auto sm:flex-1 min-w-0 pl-1 sm:pl-0">
         <p className="text-sm font-medium text-[#F1F5F9] truncate">{file.original_name}</p>
         <p className="text-xs font-mono text-[#8CA0BA]">
           {formatBytes(file.size_bytes)}
           {file.page_count ? ` · ${file.page_count} page(s)` : ""}
         </p>
-      </div>
-
-      <div className="flex items-center gap-1">
-        <button
-          onClick={onMoveUp}
-          disabled={index === 0}
-          className="p-1.5 rounded-lg text-[#8CA0BA] hover:text-[#F1F5F9] hover:bg-[#0E1A32] disabled:opacity-30"
-          title="Move up"
-        >
-          <ArrowUp size={14} />
-        </button>
-        <button
-          onClick={onMoveDown}
-          disabled={index === total - 1}
-          className="p-1.5 rounded-lg text-[#8CA0BA] hover:text-[#F1F5F9] hover:bg-[#0E1A32] disabled:opacity-30"
-          title="Move down"
-        >
-          <ArrowDown size={14} />
-        </button>
-        <button
-          onClick={onRemove}
-          className="p-1.5 rounded-lg text-[#8CA0BA] hover:text-red-400 hover:bg-red-500/10"
-          title="Remove file"
-        >
-          <Trash2 size={14} />
-        </button>
       </div>
     </div>
   );

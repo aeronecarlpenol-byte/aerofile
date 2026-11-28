@@ -147,6 +147,37 @@ export function Sidebar() {
         </div>
       )}
 
+      {/* Mobile bottom navigation bar */}
+      <nav
+        aria-label="Mobile quick navigation"
+        className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#080B12]/95 backdrop-blur-md border-t border-[#123E78]/60 px-2 py-1.5 flex items-center justify-around"
+      >
+        {[
+          { href: "/", icon: LayoutDashboard, label: "Home" },
+          { href: "/merge", icon: GitMerge, label: "Merge" },
+          { href: "/convert", icon: RefreshCw, label: "Convert" },
+          { href: "/pdf-tools", icon: FileText, label: "PDF" },
+          { href: "/files", icon: FolderOpen, label: "Files" },
+        ].map(({ href, icon: Icon, label }) => {
+          const active = pathname === href || (href !== "/" && pathname.startsWith(href));
+          return (
+            <Link
+              key={href}
+              href={href}
+              className={cn(
+                "flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 rounded-xl text-[10px] font-mono transition-colors min-w-[56px]",
+                active
+                  ? "text-[#42C8FF] bg-[#0E1A32]/90 border border-[#7C3AED]/50"
+                  : "text-[#8CA0BA] hover:text-[#F1F5F9]"
+              )}
+            >
+              <Icon size={17} />
+              <span>{label}</span>
+            </Link>
+          );
+        })}
+      </nav>
+
       {/* Desktop sidebar */}
       <aside className="hidden md:flex w-64 h-screen flex-col bg-[#080B12] border-r border-[#123E78]/45 flex-shrink-0">
         {navContent}
