@@ -3,13 +3,13 @@
 export type FileType =
   | "pdf" | "png" | "jpg" | "jpeg" | "webp"
   | "bmp" | "gif" | "tiff" | "docx" | "doc"
-  | "pptx" | "ppt" | "xlsx" | "csv" | "txt" | "rtf"
-  | "odt" | "odp" | "mp3" | "wav" | "flac"
-  | "mp4" | "mov" | "mkv" | "webm";
+  | "pptx" | "ppt" | "xlsx" | "csv" | "txt" | "md" | "rtf"
+  | "json" | "xml" | "html" | "svg" | "odt" | "odp"
+  | "mp3" | "wav" | "flac" | "mp4" | "mov" | "mkv" | "webm";
 
 export type OutputFormat =
-  | "pdf" | "docx" | "txt" | "rtf" | "csv" | "xlsx"
-  | "pptx" | "png" | "jpg" | "tiff" | "mp3" | "wav"
+  | "pdf" | "docx" | "txt" | "md" | "html" | "json" | "xml" | "rtf" | "csv" | "xlsx"
+  | "pptx" | "png" | "jpg" | "webp" | "bmp" | "tiff" | "mp3" | "wav"
   | "flac" | "mp4" | "mov" | "mkv" | "webm";
 
 export interface UploadedFile {
@@ -120,6 +120,41 @@ export interface MergeCapabilities {
     handler: string;
     category: string;
     reason: string;
+  }[];
+}
+
+export interface ConvertCapabilities {
+  matrix: Record<string, OutputFormat[]>;
+  supported_sources: string[];
+  optional_backends: Record<string, boolean>;
+}
+
+export interface BatchConvertItem {
+  file_id: string;
+  output_format: OutputFormat;
+  quality?: number;
+}
+
+export interface BatchConvertRequest {
+  session_id: string;
+  items: BatchConvertItem[];
+}
+
+export interface BatchConvertResponse {
+  job_id: string;
+  zip_download_url?: string | null;
+  completed_count: number;
+  failed_count: number;
+  results: {
+    file_id: string;
+    original_name: string;
+    status: "completed" | "failed";
+    output_filename?: string;
+    output_format?: string;
+    size_bytes?: number;
+    duration_ms?: number;
+    download_url?: string;
+    error?: string;
   }[];
 }
 

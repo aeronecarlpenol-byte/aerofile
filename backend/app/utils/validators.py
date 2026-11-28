@@ -20,6 +20,10 @@ MAGIC_BYTES: dict[str, list[bytes]] = {
     "zip":  [b"PK\x03\x04"],
     "txt":  [],                # text — no magic, detect by decoding
     "csv":  [],                # csv — text-based
+    "json": [],                # json — text-based
+    "xml":  [],                # xml — text-based
+    "html": [],                # html — text-based
+    "svg":  [],                # svg — xml text-based
     "rtf":  [b"{\\rtf"],
     "mp3":  [b"ID3", b"\xff\xfb", b"\xff\xf3", b"\xff\xf2"],
     "wav":  [b"RIFF"],
@@ -48,7 +52,12 @@ SUPPORTED_MIME_TYPES: dict[str, str] = {
     ".odp":  "odp",
     ".txt":  "txt",
     ".rtf":  "rtf",
-    ".md":   "txt",
+    ".md":   "md",
+    ".json": "json",
+    ".xml":  "xml",
+    ".html": "html",
+    ".htm":  "html",
+    ".svg":  "svg",
     ".mp3":  "mp3",
     ".wav":  "wav",
     ".flac": "flac",
@@ -62,7 +71,7 @@ IMAGE_TYPES = {"png", "jpg", "jpeg", "webp", "bmp", "gif", "tiff"}
 DOCUMENT_TYPES = {"pdf", "docx", "doc", "odt"}
 SPREADSHEET_TYPES = {"xlsx", "csv"}
 PRESENTATION_TYPES = {"pptx", "ppt", "odp"}
-TEXT_TYPES = {"txt", "rtf", "md"}
+TEXT_TYPES = {"txt", "rtf", "md", "json", "xml", "html", "svg"}
 AUDIO_TYPES = {"mp3", "wav", "flac"}
 VIDEO_TYPES = {"mp4", "mov", "mkv", "webm"}
 
@@ -109,7 +118,7 @@ def detect_file_type(header: bytes, extension: str) -> Optional[str]:
             ole2_sig = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
             if not (header.startswith(ole2_sig) or (declared_type == "doc" and header.startswith(b"{\\rtf"))):
                 return None
-    elif declared_type in ("txt", "md", "csv"):
+    elif declared_type in ("txt", "md", "csv", "json", "xml", "html", "svg"):
         if b"\x00" in header:
             return None
         try:

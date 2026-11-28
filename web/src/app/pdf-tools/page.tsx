@@ -1,93 +1,156 @@
-// AEROFILE — PDF Tools Page
+// AEROFILE — Advanced PDF Toolkit
 "use client";
 import { useState } from "react";
 import {
-  FileText, RotateCw, Trash2, Scissors, Minimize2,
-  Download,
+  FileText, RotateCw, Trash2, Scissors, Minimize2, Download,
+  Copy, ArrowUpDown, Hash, Stamp, FilePlus2, Lock, Unlock, Info, CheckCircle2,
 } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { DropZone } from "@/components/upload/DropZone";
 import { Button, Card, Badge, SectionHeader, EmptyState } from "@/components/ui";
 import {
-  uploadFiles, rotatePDF, deletePDFPages,
-  splitPDF, compressPDF, triggerDownload,
+  uploadFiles, rotatePDF, deletePDFPages, extractPDFPages,
+  reorderPDFPages, duplicatePDFPages, splitPDF, compressPDF,
+  addPDFPageNumbers, addPDFWatermark, addPDFBlankPages,
+  protectPDF, unlockPDF, getPDFMetadata, updatePDFMetadata,
+  triggerDownload,
 } from "@/lib/api";
-import { formatBytes } from "@/lib/utils";
+import { formatBytes, cn } from "@/lib/utils";
 import type { UploadedFile } from "@/types";
 
-type Tool = "rotate" | "delete" | "split" | "compress";
+type Category = "organize" | "optimize" | "edit" | "security";
+type Tool =
+  | "rotate" | "delete" | "extract" | "reorder" | "duplicate" | "split"
+  | "compress"
+  | "page_numbers" | "watermark" | "blank_pages"
+  | "protect" | "unlock" | "metadata";
 
-const TOOLS: { id: Tool; icon: any; label: string; desc: string }[] = [
-  { id: "rotate",   icon: RotateCw,   label: "Rotate Pages",  desc: "Rotate all or specific pages" },
-  { id: "delete",   icon: Trash2,     label: "Delete Pages",  desc: "Remove pages from a PDF" },
-  { id: "split",    icon: Scissors,   label: "Split PDF",     desc: "Split into multiple PDFs" },
-  { id: "compress", icon: Minimize2,  label: "Compress PDF",  desc: "Reduce file size" },
+const CATEGORIES: { id: Category; label: string }[] = [
+  { id: "organize", label: "Organize" },
+  { id: "optimize", label: "Optimize" },
+  { id: "edit",     label: "Edit" },
+  { id: "security", label: "Security & Metadata" },
+];
+
+const TOOLS: { id: Tool; cat: Category; icon: any; label: string; desc: string }[] = [
+  { id: "rotate",       cat: "organize", icon: RotateCw,    label: "Rotate Pages",    desc: "Rotate all or selected pages" },
+  { id: "delete",       cat: "organize", icon: Trash2,      label: "Delete Pages",    desc: "Remove unwanted pages" },
+  { id: "extract",      cat: "organize", icon: FileText,    label: "Extract Pages",   desc: "Save selected pages as new PDF" },
+  { id: "reorder",      cat: "organize", icon: ArrowUpDown, label: "Reorder Pages",   desc: "Custom 1-based page sequence" },
+  { id: "duplicate",    cat: "organize", icon: Copy,        label: "Duplicate Pages", desc: "Clone specific pages" },
+  { id: "split",        cat: "organize", icon: Scissors,    label: "Split PDF",       desc: "Split into parts + ZIP" },
+  { id: "compress",     cat: "optimize", icon: Minimize2,   label: "Compress PDF",    desc: "Optimize with quality presets" },
+  { id: "page_numbers", cat: "edit",     icon: Hash,        label: "Page Numbers",    desc: "Stamp page numbers" },
+  { id: "watermark",    cat: "edit",     icon: Stamp,       label: "Watermark",       desc: "Diagonal text watermark" },
+  { id: "blank_pages",  cat: "edit",     icon: FilePlus2,   label: "Blank Pages",     desc: "Insert blank pages" },
+  { id: "protect",      cat: "security", icon: Lock,        label: "Protect PDF",     desc: "Password & permission locks" },
+  { id: "unlock",       cat: "security", icon: Unlock,      label: "Unlock PDF",      desc: "Remove password (authorized)" },
+  { id: "metadata",     cat: "security", icon: Info,        label: "Metadata",        desc: "View & edit title/author" },
 ];
 
 export default function PdfToolsPage() {
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [uploadedFile, setUploadedFile] = useState<UploadedFile | null>(null);
-  const [activeTool, setActiveTool] = useState<Tool | null>(null);
+  const [category, setCategory] = useState<Category>("organize");
+  const [activeTool, setActiveTool] = useState<Tool>("rotate");
   const [processing, setProcessing] = useState(false);
   const [result, setResult] = useState<any>(null);
 
-  // Tool params
+  // Tool states
   const [rotateAngle, setRotateAngle] = useState<90 | 180 | 270>(90);
-  const [rotateAllPages, setRotateAllPages] = useState(true);
-  const [rotatePageList, setRotatePageList] = useState("");
+  const [pageInput, setPageInput] = useState("");
+  const [compressPreset, setCompressPreset] = useState<"max_quality" | "balanced" | "smallest">("balanced");
+  const [numberPos, setNumberPos] = useState("bottom_center");
+  const [startNum, setStartNum] = useState(1);
+  const [watermarkText, setWatermarkText] = useState("AEROFILE");
+  const [watermarkOpacity, setWatermarkOpacity] = useState(0.25);
+  const [blankCount, setBlankCount] = useState(1);
+  const [pdfPassword, setPdfPassword] = useState("");
+  const [allowPrint, setAllowPrint] = useState(true);
+  const [allowCopy, setAllowCopy] = useState(true);
+  const [metaTitle, setMetaTitle] = useState("");
+  const [metaAuthor, setMetaAuthor] = useState("");
+  const [loadedMeta, setLoadedMeta] = useState<Record<string, string> | null>(null);
 
-  const [deletePageList, setDeletePageList] = useState("");
-  const [splitPageList, setSplitPageList] = useState("");
-  const [compressQuality, setCompressQuality] = useState(75);
+  const parsePages = (s: string): number[] =>
+    s.split(",").map((x) => parseInt(x.trim(), 10)).filter((n) => !isNaN(n) && n > 0);
 
   const handleFiles = async (files: File[]) => {
     if (!files.length) return;
     try {
       const res = await uploadFiles([files[0]], sessionId ?? undefined);
+      const file = res.files[0];
       setSessionId(res.session_id);
-      setUploadedFile(res.files[0]);
+      setUploadedFile(file);
       setResult(null);
+      setLoadedMeta(null);
       toast.success("PDF uploaded.");
+      getPDFMetadata(res.session_id, file.file_id)
+        .then((m) => {
+          setLoadedMeta(m.metadata);
+          setMetaTitle(m.metadata.Title ?? "");
+          setMetaAuthor(m.metadata.Author ?? "");
+        })
+        .catch(() => {});
     } catch (err: any) {
       toast.error(err?.response?.data?.detail ?? "Upload failed.");
     }
   };
 
-  const parsePageList = (s: string): number[] =>
-    s.split(",").map((x) => parseInt(x.trim())).filter((n) => !isNaN(n) && n > 0);
-
-  const handleProcess = async () => {
-    if (!sessionId || !uploadedFile || !activeTool) return;
+  const runTool = async () => {
+    if (!sessionId || !uploadedFile) return;
     setProcessing(true);
     setResult(null);
+    const sid = sessionId;
+    const fid = uploadedFile.file_id;
+    const pages = parsePages(pageInput);
+
     try {
       let res: any;
       switch (activeTool) {
-        case "rotate": {
-          const pages = rotateAllPages ? [] : parsePageList(rotatePageList);
-          res = await rotatePDF({ session_id: sessionId, file_id: uploadedFile.file_id, pages, angle: rotateAngle });
+        case "rotate":
+          res = await rotatePDF({ session_id: sid, file_id: fid, pages, angle: rotateAngle });
           break;
-        }
-        case "delete": {
-          const pages = parsePageList(deletePageList);
-          if (!pages.length) { toast.error("Enter page numbers to delete."); setProcessing(false); return; }
-          res = await deletePDFPages({ session_id: sessionId, file_id: uploadedFile.file_id, pages });
+        case "delete":
+          res = await deletePDFPages({ session_id: sid, file_id: fid, pages });
           break;
-        }
-        case "split": {
-          const pages = parsePageList(splitPageList);
-          if (!pages.length) { toast.error("Enter split points."); setProcessing(false); return; }
-          res = await splitPDF({ session_id: sessionId, file_id: uploadedFile.file_id, split_at_pages: pages });
+        case "extract":
+          res = await extractPDFPages({ session_id: sid, file_id: fid, pages });
           break;
-        }
-        case "compress": {
-          res = await compressPDF({ session_id: sessionId, file_id: uploadedFile.file_id, quality: compressQuality });
+        case "reorder":
+          res = await reorderPDFPages({ session_id: sid, file_id: fid, page_order: pages });
           break;
-        }
+        case "duplicate":
+          res = await duplicatePDFPages({ session_id: sid, file_id: fid, pages });
+          break;
+        case "split":
+          res = await splitPDF({ session_id: sid, file_id: fid, split_at_pages: pages });
+          break;
+        case "compress":
+          res = await compressPDF({ session_id: sid, file_id: fid, quality: 75, preset: compressPreset });
+          break;
+        case "page_numbers":
+          res = await addPDFPageNumbers({ session_id: sid, file_id: fid, position: numberPos, start_number: startNum });
+          break;
+        case "watermark":
+          res = await addPDFWatermark({ session_id: sid, file_id: fid, text: watermarkText, opacity: watermarkOpacity });
+          break;
+        case "blank_pages":
+          res = await addPDFBlankPages({ session_id: sid, file_id: fid, insert_at: pages, count: blankCount });
+          break;
+        case "protect":
+          res = await protectPDF({ session_id: sid, file_id: fid, password: pdfPassword, allow_printing: allowPrint, allow_copying: allowCopy });
+          break;
+        case "unlock":
+          res = await unlockPDF({ session_id: sid, file_id: fid, password: pdfPassword });
+          break;
+        case "metadata":
+          res = await updatePDFMetadata({ session_id: sid, file_id: fid, title: metaTitle, author: metaAuthor });
+          break;
       }
-      setResult({ tool: activeTool, ...res });
-      toast.success("Done!");
+      setResult(res);
+      toast.success("PDF operation complete!");
     } catch (err: any) {
       toast.error(err?.response?.data?.detail ?? "Operation failed.");
     } finally {
@@ -95,181 +158,263 @@ export default function PdfToolsPage() {
     }
   };
 
+  const visibleTools = TOOLS.filter((t) => t.cat === category);
+
   return (
-    <div className="p-4 sm:p-6 md:p-8 max-w-3xl mx-auto space-y-6 sm:space-y-8 animate-fade-in">
+    <div className="p-4 sm:p-6 md:p-8 max-w-4xl mx-auto space-y-6 sm:space-y-8 animate-fade-in">
       <SectionHeader
-        title="PDF Tools"
-        subtitle="Rotate, delete pages, split, and compress PDF files."
-        action={<Badge color="orange"><FileText size={12} /> PDF</Badge>}
+        title="Advanced PDF Toolkit"
+        subtitle="Organize, optimize, stamp, and secure PDF documents with verified output."
+        action={
+          <Badge color="blue">
+            <FileText size={12} /> 13 PDF Tools
+          </Badge>
+        }
       />
 
-      {/* Upload */}
-      <Card className="p-6">
-        <h3 className="font-semibold text-slate-200 mb-4">1. Upload PDF</h3>
-        <DropZone onFiles={handleFiles} compact />
-        {uploadedFile && (
-          <div className="mt-4 flex items-center gap-3 bg-surface border border-surface-border rounded-xl px-4 py-3">
-            <FileText size={20} className="text-red-400" />
+      <DropZone onFiles={handleFiles} compact />
+
+      {uploadedFile ? (
+        <div className="space-y-5">
+          <Card className="p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-medium text-slate-200">{uploadedFile.original_name}</p>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm font-semibold text-[#F1F5F9]">{uploadedFile.original_name}</p>
+              <p className="text-xs font-mono text-[#8CA0BA]">
                 {formatBytes(uploadedFile.size_bytes)}
-                {uploadedFile.page_count ? ` · ${uploadedFile.page_count} pages` : ""}
+                {uploadedFile.page_count ? ` · ${uploadedFile.page_count} page(s)` : ""}
               </p>
             </div>
-          </div>
-        )}
-      </Card>
+            <Badge color="blue">ACTIVE PDF</Badge>
+          </Card>
 
-      {/* Tools */}
-      {uploadedFile && (
-        <Card className="p-6 animate-slide-up">
-          <h3 className="font-semibold text-slate-200 mb-4">2. Choose Tool</h3>
-          <div className="grid grid-cols-2 gap-3">
-            {TOOLS.map(({ id, icon: Icon, label, desc }) => (
+          {/* Category Tabs */}
+          <div className="flex flex-wrap gap-2">
+            {CATEGORIES.map((c) => (
               <button
-                key={id}
-                onClick={() => { setActiveTool(id); setResult(null); }}
-                className={`p-4 rounded-xl border text-left transition-all flex items-start gap-3 ${
-                  activeTool === id
-                    ? "border-violet-500 bg-violet-500/10"
-                    : "border-surface-border bg-surface hover:border-violet-500/40"
-                }`}
+                key={c.id}
+                onClick={() => {
+                  setCategory(c.id);
+                  const first = TOOLS.find((t) => t.cat === c.id);
+                  if (first) setActiveTool(first.id);
+                  setResult(null);
+                }}
+                className={cn(
+                  "px-3.5 py-1.5 rounded-lg text-xs font-mono uppercase border transition-colors",
+                  category === c.id
+                    ? "bg-[#1677FF] border-[#42C8FF] text-white"
+                    : "bg-[#0A1120] border-[#123E78] text-[#8CA0BA] hover:text-[#F1F5F9]"
+                )}
               >
-                <Icon size={18} className={activeTool === id ? "text-violet-400" : "text-slate-500"} />
-                <div>
-                  <p className="font-semibold text-sm text-slate-200">{label}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">{desc}</p>
-                </div>
+                {c.label}
               </button>
             ))}
           </div>
-        </Card>
-      )}
 
-      {/* Tool Options */}
-      {activeTool && uploadedFile && (
-        <Card className="p-6 animate-slide-up">
-          <h3 className="font-semibold text-slate-200 mb-4">3. Options</h3>
-
-          {activeTool === "rotate" && (
-            <div className="space-y-4">
-              <div>
-                <label className="text-sm text-slate-400 font-medium">Rotation Angle</label>
-                <div className="flex gap-2 mt-2">
-                  {([90, 180, 270] as const).map((a) => (
-                    <button key={a} onClick={() => setRotateAngle(a)}
-                      className={`px-4 py-2 rounded-lg border text-sm font-medium transition-all ${
-                        rotateAngle === a ? "border-violet-500 bg-violet-500/10 text-violet-300" : "border-surface-border text-slate-400"
-                      }`}>{a}°</button>
-                  ))}
+          {/* Tool Selector Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            {visibleTools.map(({ id, icon: Icon, label, desc }) => (
+              <button
+                key={id}
+                onClick={() => { setActiveTool(id); setResult(null); }}
+                className={cn(
+                  "text-left p-3.5 rounded-xl border transition-all",
+                  activeTool === id
+                    ? "bg-[#0E1A32] border-[#42C8FF]/70 shadow-glow"
+                    : "bg-[#0A1120] border-[#123E78]/60 hover:border-[#1677FF]"
+                )}
+              >
+                <div className="flex items-center gap-2 text-[#42C8FF] mb-1">
+                  <Icon size={15} />
+                  <span className="text-sm font-semibold text-[#F1F5F9]">{label}</span>
                 </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <input type="checkbox" id="allPages" checked={rotateAllPages}
-                  onChange={(e) => setRotateAllPages(e.target.checked)} className="accent-violet-500" />
-                <label htmlFor="allPages" className="text-sm text-slate-300">Rotate all pages</label>
-              </div>
-              {!rotateAllPages && (
-                <div>
-                  <label className="text-sm text-slate-400">Page numbers (comma-separated, 1-based)</label>
-                  <input className="input-field w-full mt-1" placeholder="e.g. 1, 3, 5"
-                    value={rotatePageList} onChange={(e) => setRotatePageList(e.target.value)} />
-                </div>
-              )}
-            </div>
-          )}
-
-          {activeTool === "delete" && (
-            <div>
-              <label className="text-sm text-slate-400">Pages to delete (comma-separated, 1-based)</label>
-              <input className="input-field w-full mt-2" placeholder="e.g. 2, 4, 7"
-                value={deletePageList} onChange={(e) => setDeletePageList(e.target.value)} />
-              <p className="text-xs text-slate-500 mt-2">
-                PDF has {uploadedFile.page_count ?? "?"} page(s). Cannot delete all pages.
-              </p>
-            </div>
-          )}
-
-          {activeTool === "split" && (
-            <div>
-              <label className="text-sm text-slate-400">Split before these pages (comma-separated, 1-based)</label>
-              <input className="input-field w-full mt-2" placeholder="e.g. 3, 6"
-                value={splitPageList} onChange={(e) => setSplitPageList(e.target.value)} />
-              <p className="text-xs text-slate-500 mt-2">
-                E.g. entering &ldquo;3&rdquo; on a 5-page PDF → Part 1: pages 1-2, Part 2: pages 3-5
-              </p>
-            </div>
-          )}
-
-          {activeTool === "compress" && (
-            <div>
-              <label className="text-sm text-slate-400 font-medium">
-                Image quality: <span className="text-violet-400">{compressQuality}%</span>
-              </label>
-              <input type="range" min={10} max={100} value={compressQuality}
-                onChange={(e) => setCompressQuality(Number(e.target.value))}
-                className="w-full mt-2 accent-violet-500" />
-              <p className="text-xs text-slate-500 mt-1">Lower = smaller file, more compression artifacts</p>
-            </div>
-          )}
-
-          <div className="flex justify-end mt-6">
-            <Button onClick={handleProcess} loading={processing} size="lg">
-              {processing ? "Processing…" : "Apply"}
-            </Button>
+                <p className="text-xs text-[#8CA0BA]">{desc}</p>
+              </button>
+            ))}
           </div>
-        </Card>
-      )}
 
-      {/* Result */}
-      {result && (
-        <Card className="p-6 border-emerald-500/25 bg-emerald-500/5 animate-slide-up">
-          {result.tool === "split" ? (
-            <div>
-              <p className="font-semibold text-slate-100 mb-3">Split Complete — {result.parts.length} parts</p>
-              <div className="space-y-2">
-                {result.parts.map((part: any) => (
-                  <div key={part.part} className="flex items-center justify-between bg-surface border border-surface-border rounded-xl px-4 py-3">
-                    <div>
-                      <p className="text-sm text-slate-200 font-medium">Part {part.part}</p>
-                      <p className="text-xs text-slate-500">{part.page_count} page(s) · {formatBytes(part.size_bytes)}</p>
-                    </div>
-                    <Button
-                      size="sm" icon={<Download size={14} />}
-                      onClick={() => triggerDownload(result.job_id, part.filename)}
-                    >
-                      Download
-                    </Button>
-                  </div>
+          {/* Contextual Tool Settings */}
+          <Card className="p-5 space-y-4">
+            {(activeTool === "rotate" || activeTool === "delete" || activeTool === "extract" || activeTool === "reorder" || activeTool === "duplicate" || activeTool === "split" || activeTool === "blank_pages") && (
+              <div className="space-y-1.5">
+                <label className="text-xs font-mono text-[#8CA0BA] block">
+                  {activeTool === "rotate" ? "Pages (comma-separated, blank = all)"
+                   : activeTool === "split" ? "Split before pages (e.g. 3, 6)"
+                   : activeTool === "reorder" ? "New page order (e.g. 3, 1, 2)"
+                   : activeTool === "blank_pages" ? "Insert before pages (blank = append at end)"
+                   : "Target pages (e.g. 1, 3, 5)"}
+                </label>
+                <input
+                  type="text"
+                  value={pageInput}
+                  onChange={(e) => setPageInput(e.target.value)}
+                  placeholder="e.g. 1, 2, 3"
+                  className="w-full bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-sm text-[#F1F5F9] font-mono"
+                />
+              </div>
+            )}
+
+            {activeTool === "rotate" && (
+              <div className="flex gap-2">
+                {([90, 180, 270] as const).map((ang) => (
+                  <button
+                    key={ang}
+                    onClick={() => setRotateAngle(ang)}
+                    className={cn(
+                      "px-3 py-1.5 rounded-lg text-xs font-mono border",
+                      rotateAngle === ang ? "bg-[#1677FF] border-[#42C8FF] text-white" : "bg-[#05060A] border-[#123E78] text-[#8CA0BA]"
+                    )}
+                  >
+                    {ang}°
+                  </button>
                 ))}
               </div>
-            </div>
-          ) : (
-            <div className="flex items-center justify-between">
+            )}
+
+            {activeTool === "compress" && (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {[
+                  { id: "max_quality", label: "Maximum Quality" },
+                  { id: "balanced",    label: "Balanced" },
+                  { id: "smallest",    label: "Smallest File" },
+                ].map((p) => (
+                  <button
+                    key={p.id}
+                    onClick={() => setCompressPreset(p.id as any)}
+                    className={cn(
+                      "p-2.5 rounded-lg text-xs font-mono border",
+                      compressPreset === p.id ? "bg-[#1677FF] border-[#42C8FF] text-white" : "bg-[#05060A] border-[#123E78] text-[#8CA0BA]"
+                    )}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {activeTool === "page_numbers" && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                  <label className="font-mono text-[#8CA0BA] block mb-1">Position</label>
+                  <select value={numberPos} onChange={(e) => setNumberPos(e.target.value)} className="w-full bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-[#F1F5F9]">
+                    <option value="bottom_center">Bottom Center</option>
+                    <option value="bottom_right">Bottom Right</option>
+                    <option value="top_right">Top Right</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="font-mono text-[#8CA0BA] block mb-1">Start Number</label>
+                  <input type="number" min={1} value={startNum} onChange={(e) => setStartNum(Number(e.target.value))} className="w-full bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-[#F1F5F9]" />
+                </div>
+              </div>
+            )}
+
+            {activeTool === "watermark" && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                  <label className="font-mono text-[#8CA0BA] block mb-1">Watermark Text</label>
+                  <input type="text" value={watermarkText} onChange={(e) => setWatermarkText(e.target.value)} className="w-full bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-[#F1F5F9]" />
+                </div>
+                <div>
+                  <label className="font-mono text-[#8CA0BA] block mb-1">Opacity ({Math.round(watermarkOpacity * 100)}%)</label>
+                  <input type="range" min={0.1} max={0.8} step={0.05} value={watermarkOpacity} onChange={(e) => setWatermarkOpacity(Number(e.target.value))} className="w-full accent-[#1677FF] mt-2" />
+                </div>
+              </div>
+            )}
+
+            {activeTool === "blank_pages" && (
               <div>
-                <p className="font-semibold text-slate-100">Complete</p>
-                <p className="text-sm text-slate-400 mt-0.5">
-                  {formatBytes(result.size_bytes)}
-                  {result.page_count ? ` · ${result.page_count} page(s)` : ""}
-                </p>
-                {result.warnings?.map((w: string, i: number) => (
-                  <p key={i} className="text-xs text-orange-400 mt-1">{w}</p>
-                ))}
+                <label className="font-mono text-xs text-[#8CA0BA] block mb-1">Blank Pages to Insert</label>
+                <input type="number" min={1} max={20} value={blankCount} onChange={(e) => setBlankCount(Number(e.target.value))} className="w-32 bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-sm text-[#F1F5F9]" />
               </div>
-              <Button icon={<Download size={16} />} onClick={() => triggerDownload(result.job_id)}>
-                Download
+            )}
+
+            {(activeTool === "protect" || activeTool === "unlock") && (
+              <div className="space-y-3 text-xs">
+                <div>
+                  <label className="font-mono text-[#8CA0BA] block mb-1">
+                    {activeTool === "protect" ? "Set Password" : "Current Authorized Password"}
+                  </label>
+                  <input type="password" value={pdfPassword} onChange={(e) => setPdfPassword(e.target.value)} className="w-full bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-sm text-[#F1F5F9]" />
+                </div>
+                {activeTool === "protect" && (
+                  <div className="flex flex-wrap gap-4">
+                    <label className="flex items-center gap-2 text-[#F1F5F9]">
+                      <input type="checkbox" checked={allowPrint} onChange={(e) => setAllowPrint(e.target.checked)} className="accent-[#1677FF]" />
+                      Allow Printing
+                    </label>
+                    <label className="flex items-center gap-2 text-[#F1F5F9]">
+                      <input type="checkbox" checked={allowCopy} onChange={(e) => setAllowCopy(e.target.checked)} className="accent-[#1677FF]" />
+                      Allow Copying
+                    </label>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {activeTool === "metadata" && (
+              <div className="space-y-3 text-xs">
+                {loadedMeta && (
+                  <p className="font-mono text-[#42C8FF]">Current keys: {Object.keys(loadedMeta).join(", ") || "None"}</p>
+                )}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input type="text" placeholder="Title" value={metaTitle} onChange={(e) => setMetaTitle(e.target.value)} className="bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-[#F1F5F9]" />
+                  <input type="text" placeholder="Author" value={metaAuthor} onChange={(e) => setMetaAuthor(e.target.value)} className="bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-[#F1F5F9]" />
+                </div>
+              </div>
+            )}
+
+            <div className="flex justify-end pt-1">
+              <Button className="w-full sm:w-auto" loading={processing} onClick={runTool}>
+                Apply {TOOLS.find((t) => t.id === activeTool)?.label}
               </Button>
             </div>
-          )}
-        </Card>
-      )}
+          </Card>
 
-      {!uploadedFile && (
+          {result && (
+            <Card className="p-5 border-[#42C8FF]/40 space-y-3">
+              {result.parts ? (
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-sm font-semibold text-[#F1F5F9]">Split into {result.parts.length} parts</p>
+                    {result.zip_download_url && (
+                      <Button size="sm" onClick={() => triggerDownload(result.job_id, "split_parts.zip")} icon={<Download size={14} />}>
+                        Download All (ZIP)
+                      </Button>
+                    )}
+                  </div>
+                  <div className="space-y-1.5">
+                    {result.parts.map((p: any) => (
+                      <div key={p.filename} className="flex items-center justify-between text-xs bg-[#05060A]/60 border border-[#123E78]/50 rounded-lg px-3 py-2">
+                        <span className="font-mono text-[#F1F5F9]">{p.filename} ({p.page_count}p · {formatBytes(p.size_bytes)})</span>
+                        <Button size="sm" variant="ghost" onClick={() => triggerDownload(result.job_id, p.filename)}>Download</Button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 size={20} className="text-[#34D399]" />
+                    <div>
+                      <p className="text-sm font-semibold text-[#F1F5F9]">{result.output_filename}</p>
+                      <p className="text-xs font-mono text-[#8CA0BA]">
+                        {formatBytes(result.size_bytes)}{result.page_count ? ` · ${result.page_count} page(s)` : ""}
+                      </p>
+                    </div>
+                  </div>
+                  <Button className="w-full sm:w-auto" onClick={() => triggerDownload(result.job_id, result.output_filename)} icon={<Download size={15} />}>
+                    Download PDF
+                  </Button>
+                </div>
+              )}
+            </Card>
+          )}
+        </div>
+      ) : (
         <EmptyState
-          icon={<FileText size={28} />}
+          icon={<FileText size={24} />}
           title="Upload a PDF to get started"
-          description="Then choose from rotate, delete pages, split, or compress."
+          description="Use Organize, Optimize, Edit, or Security tools on any PDF."
         />
       )}
     </div>

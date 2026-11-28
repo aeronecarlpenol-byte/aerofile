@@ -23,7 +23,12 @@ class FileType(str, Enum):
     XLSX  = "xlsx"
     CSV   = "csv"
     TXT   = "txt"
+    MD    = "md"
     RTF   = "rtf"
+    JSON  = "json"
+    XML   = "xml"
+    HTML  = "html"
+    SVG   = "svg"
     ODT   = "odt"
     ODP   = "odp"
     MP3   = "mp3"
@@ -39,12 +44,18 @@ class OutputFormat(str, Enum):
     PDF  = "pdf"
     DOCX = "docx"
     TXT  = "txt"
+    MD   = "md"
+    HTML = "html"
+    JSON = "json"
+    XML  = "xml"
     RTF  = "rtf"
     CSV  = "csv"
     XLSX = "xlsx"
     PPTX = "pptx"
     PNG  = "png"
     JPG  = "jpg"
+    WEBP = "webp"
+    BMP  = "bmp"
     TIFF = "tiff"
     MP3  = "mp3"
     WAV  = "wav"
@@ -133,6 +144,17 @@ class ConvertRequest(BaseModel):
     quality: int = Field(default=85, ge=1, le=100)
 
 
+class BatchConvertItem(BaseModel):
+    file_id: str
+    output_format: OutputFormat
+    quality: int = Field(default=85, ge=1, le=100)
+
+
+class BatchConvertRequest(BaseModel):
+    session_id: str
+    items: list[BatchConvertItem]
+
+
 class SplitRequest(BaseModel):
     session_id: str
     file_id: str
@@ -143,6 +165,7 @@ class CompressRequest(BaseModel):
     session_id: str
     file_id: str
     quality: int = Field(default=75, ge=1, le=100)
+    preset: str = Field(default="balanced")  # max_quality | balanced | smallest
 
 
 class RotateRequest(BaseModel):
@@ -156,6 +179,68 @@ class DeletePagesRequest(BaseModel):
     session_id: str
     file_id: str
     pages: list[int]             # 1-based page numbers to delete
+
+
+class ExtractPagesRequest(BaseModel):
+    session_id: str
+    file_id: str
+    pages: list[int]             # 1-based page numbers to extract
+
+
+class ReorderPagesRequest(BaseModel):
+    session_id: str
+    file_id: str
+    page_order: list[int]        # 1-based page numbers in desired order
+
+
+class DuplicatePagesRequest(BaseModel):
+    session_id: str
+    file_id: str
+    pages: list[int]             # 1-based page numbers to duplicate
+
+
+class PageNumbersRequest(BaseModel):
+    session_id: str
+    file_id: str
+    position: str = Field(default="bottom_center")  # bottom_center | bottom_right | top_right
+    start_number: int = Field(default=1, ge=1)
+
+
+class WatermarkRequest(BaseModel):
+    session_id: str
+    file_id: str
+    text: str = Field(min_length=1, max_length=120)
+    opacity: float = Field(default=0.25, ge=0.05, le=0.9)
+
+
+class BlankPagesRequest(BaseModel):
+    session_id: str
+    file_id: str
+    insert_at: list[int] = []    # 1-based positions; empty = append 1 blank page at end
+    count: int = Field(default=1, ge=1, le=20)
+
+
+class ProtectPDFRequest(BaseModel):
+    session_id: str
+    file_id: str
+    password: str = Field(min_length=1, max_length=128)
+    allow_printing: bool = True
+    allow_copying: bool = True
+
+
+class UnlockPDFRequest(BaseModel):
+    session_id: str
+    file_id: str
+    password: str = Field(min_length=1, max_length=128)
+
+
+class MetadataUpdateRequest(BaseModel):
+    session_id: str
+    file_id: str
+    title: Optional[str] = None
+    author: Optional[str] = None
+    subject: Optional[str] = None
+    keywords: Optional[str] = None
 
 
 class JobResult(BaseModel):

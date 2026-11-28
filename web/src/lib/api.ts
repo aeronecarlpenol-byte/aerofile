@@ -4,7 +4,8 @@ import { BRAND } from "@/lib/brand";
 import type {
   UploadResponse, SessionInfo, JobResult,
   MergeRequest, MergeValidationRequest, MergeValidationResult, MergeCapabilities,
-  ConvertRequest, SplitRequest, CompressRequest, RotateRequest, DeletePagesRequest,
+  ConvertRequest, ConvertCapabilities, BatchConvertRequest, BatchConvertResponse,
+  SplitRequest, CompressRequest, RotateRequest, DeletePagesRequest,
 } from "@/types";
 
 const BASE = process.env.NEXT_PUBLIC_API_URL || "";
@@ -65,8 +66,18 @@ export async function mergeFiles(req: MergeRequest): Promise<JobResult> {
 
 // ─── Convert ───────────────────────────────────────────────────────────────────
 
+export async function getConvertCapabilities(): Promise<ConvertCapabilities> {
+  const { data } = await api.get<ConvertCapabilities>("/api/convert/capabilities");
+  return data;
+}
+
 export async function convertFile(req: ConvertRequest): Promise<JobResult> {
   const { data } = await api.post<JobResult>("/api/convert", req);
+  return data;
+}
+
+export async function convertBatch(req: BatchConvertRequest): Promise<BatchConvertResponse> {
+  const { data } = await api.post<BatchConvertResponse>("/api/convert/batch", req);
   return data;
 }
 
@@ -82,13 +93,63 @@ export async function deletePDFPages(req: DeletePagesRequest): Promise<JobResult
   return data;
 }
 
-export async function splitPDF(req: SplitRequest): Promise<{ job_id: string; parts: any[] }> {
+export async function extractPDFPages(req: { session_id: string; file_id: string; pages: number[] }): Promise<JobResult> {
+  const { data } = await api.post<JobResult>("/api/pdf/extract", req);
+  return data;
+}
+
+export async function reorderPDFPages(req: { session_id: string; file_id: string; page_order: number[] }): Promise<JobResult> {
+  const { data } = await api.post<JobResult>("/api/pdf/reorder", req);
+  return data;
+}
+
+export async function duplicatePDFPages(req: { session_id: string; file_id: string; pages: number[] }): Promise<JobResult> {
+  const { data } = await api.post<JobResult>("/api/pdf/duplicate", req);
+  return data;
+}
+
+export async function splitPDF(req: SplitRequest): Promise<{ job_id: string; parts: any[]; zip_download_url?: string }> {
   const { data } = await api.post("/api/pdf/split", req);
   return data;
 }
 
-export async function compressPDF(req: CompressRequest): Promise<JobResult> {
+export async function compressPDF(req: CompressRequest & { preset?: string }): Promise<JobResult> {
   const { data } = await api.post<JobResult>("/api/pdf/compress", req);
+  return data;
+}
+
+export async function addPDFPageNumbers(req: { session_id: string; file_id: string; position: string; start_number: number }): Promise<JobResult> {
+  const { data } = await api.post<JobResult>("/api/pdf/page-numbers", req);
+  return data;
+}
+
+export async function addPDFWatermark(req: { session_id: string; file_id: string; text: string; opacity: number }): Promise<JobResult> {
+  const { data } = await api.post<JobResult>("/api/pdf/watermark", req);
+  return data;
+}
+
+export async function addPDFBlankPages(req: { session_id: string; file_id: string; insert_at: number[]; count: number }): Promise<JobResult> {
+  const { data } = await api.post<JobResult>("/api/pdf/blank-pages", req);
+  return data;
+}
+
+export async function protectPDF(req: { session_id: string; file_id: string; password: string; allow_printing: boolean; allow_copying: boolean }): Promise<JobResult> {
+  const { data } = await api.post<JobResult>("/api/pdf/protect", req);
+  return data;
+}
+
+export async function unlockPDF(req: { session_id: string; file_id: string; password: string }): Promise<JobResult> {
+  const { data } = await api.post<JobResult>("/api/pdf/unlock", req);
+  return data;
+}
+
+export async function getPDFMetadata(sessionId: string, fileId: string): Promise<{ encrypted: boolean; page_count: number | null; metadata: Record<string, string> }> {
+  const { data } = await api.get(`/api/pdf/metadata/${sessionId}/${fileId}`);
+  return data;
+}
+
+export async function updatePDFMetadata(req: { session_id: string; file_id: string; title?: string; author?: string; subject?: string; keywords?: string }): Promise<JobResult> {
+  const { data } = await api.post<JobResult>("/api/pdf/metadata", req);
   return data;
 }
 

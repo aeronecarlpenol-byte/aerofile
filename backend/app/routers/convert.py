@@ -1,22 +1,26 @@
 """
 AEROFILE Backend — Convert Router
+Exposes Universal Conversion Engine capabilities, single conversion, and batch conversion.
 """
 from fastapi import APIRouter, HTTPException
 
-from app.models.file_models import ConvertRequest, JobResult
-from app.services.convert_service import to_pdf, pdf_page_to_image
+from app.engines.convert import get_conversion_engine
+from app.models.file_models import BatchConvertRequest, ConvertRequest, JobResult
 from app.services.file_service import get_file_path, get_session
 from app.utils.exceptions import ConversionError, SessionNotFoundError
 
 router = APIRouter(prefix="/api", tags=["convert"])
 
 
+@router.get("/convert/capabilities")
+async def get_convert_capabilities():
+    """Return genuinely supported conversion pairs for the current runtime."""
+    return get_conversion_engine().get_capabilities()
+
+
 @router.post("/convert", response_model=JobResult)
 async def convert_file(request: ConvertRequest):
-    """
-    Convert a file to the requested output format.
-    Supported targets: pdf, png, jpg.
-    """
+    """Convert a single uploaded file using the Universal Conversion Engine."""
     try:
         session = get_session(request.session_id)
         file_meta = next(
@@ -26,40 +30,23 @@ async def convert_file(request: ConvertRequest):
             raise HTTPException(status_code=404, detail="File not found in session.")
 
         src_path = get_file_path(request.session_id, request.file_id)
-        fmt = request.output_format.value
-
-        if fmt == "pdf":
-            job_id, out_path = to_pdf(src_path, file_meta.detected_type)
-            out_name = src_path.stem + ".pdf"
-        elif fmt in ("png", "jpg"):
-            # Convert to PDF first if not already
-            if file_meta.detected_type != "pdf":
-                _, pdf_path = to_pdf(src_path, file_meta.detected_type)
-            else:
-                pdf_path = src_path
-            job_id, out_path = pdf_page_to_image(
-                pdf_path, page_index=0,
-                output_format=fmt,
-                quality=request.quality,
-            )
-            out_name = src_path.stem + f".{fmt}"
-        else:
-            raise HTTPException(status_code=400, detail=f"Output format '{fmt}' not supported for conversion.")
-
-        import fitz
-        page_count = None
-        if fmt == "pdf":
-            doc = fitz.open(str(out_path))
-            page_count = doc.page_count
-            doc.close()
+        engine = get_conversion_engine()
+        res = engine.convert_one(
+            src_path=src_path,
+            src_type=file_meta.detected_type,
+            original_name=file_meta.original_name,
+            target_fmt=request.output_format.value,
+            quality=request.quality,
+        )
 
         return JobResult(
-            job_id=job_id,
-            output_filename=out_name,
-            output_format=fmt,
-            size_bytes=out_path.stat().st_size,
-            page_count=page_count,
-            download_url=f"/api/download/{job_id}",
+            job_id=res["job_id"],
+            output_filename=res["output_filename"],
+            output_format=res["output_format"],
+            size_bytes=res["size_bytes"],
+            page_count=res["page_count"],
+            download_url=f"/api/download/{res['job_id']}",
+            warnings=[f"Processed in {res['duration_ms']} ms."],
         )
     except SessionNotFoundError as e:
         raise HTTPException(status_code=404, detail=e.message)
@@ -69,3 +56,34 @@ async def convert_file(request: ConvertRequest):
         raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Conversion failed: {e}")
+
+
+@router.post("/convert/batch")
+async def convert_batch(request: BatchConvertRequest):
+    """Convert multiple files and package all successful outputs into a ZIP archive."""
+    if not request.items:
+        raise HTTPException(status_code=400, detail="No items provided for batch conversion.")
+    try:
+        session = get_session(request.session_id)
+        file_map = {f.file_id: f for f in session.files}
+        prepared = []
+        for item in request.items:
+            meta = file_map.get(item.file_id)
+            if not meta:
+                raise HTTPException(status_code=404, detail=f"File {item.file_id} not found in session.")
+            src_path = get_file_path(request.session_id, item.file_id)
+            prepared.append({
+                "file_id": item.file_id,
+                "src_path": src_path,
+                "src_type": meta.detected_type,
+                "original_name": meta.original_name,
+                "output_format": item.output_format.value,
+                "quality": item.quality,
+            })
+        return get_conversion_engine().convert_batch(prepared)
+    except SessionNotFoundError as e:
+        raise HTTPException(status_code=404, detail=e.message)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Batch conversion failed: {e}")

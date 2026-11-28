@@ -57,9 +57,14 @@ export const SUPPORTED_MIME_TYPES = [
   "text/rtf",
   "application/rtf",
   "text/markdown",
+  "application/json",
+  "application/xml",
+  "text/xml",
+  "text/html",
 ];
 
 export const SUPPORTED_EXTENSIONS = [
   ".pdf", ".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif", ".tiff", ".tif",
   ".docx", ".doc", ".pptx", ".ppt", ".xlsx", ".csv", ".txt", ".rtf", ".md",
+  ".json", ".xml", ".html", ".htm",
 ];
