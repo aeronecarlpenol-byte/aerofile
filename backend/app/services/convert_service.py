@@ -11,7 +11,10 @@ import shutil
 from pathlib import Path
 from typing import Optional
 
-import fitz  # PyMuPDF
+try:
+    import fitz  # PyMuPDF
+except ImportError:
+    fitz = None  # type: ignore
 from PIL import Image
 
 from app.config import settings

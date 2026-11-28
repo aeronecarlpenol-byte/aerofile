@@ -28,7 +28,7 @@ export function DropZone({ onFiles, disabled, className, compact }: DropZoneProp
     onDrop,
     disabled,
     accept: SUPPORTED_MIME_TYPES.reduce<Record<string, string[]>>((acc, m) => ({ ...acc, [m]: [] }), {}),
-    maxSize: 100 * 1024 * 1024,
+    maxSize: 2 * 1024 * 1024 * 1024, // 2 GB max per file
   });
 
   return (
@@ -64,14 +64,13 @@ export function DropZone({ onFiles, disabled, className, compact }: DropZoneProp
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5 justify-center max-w-sm">
-                {["PDF", "PNG", "JPG", "DOCX", "PPTX", "TXT"].map((ext) => (
-                  <span key={ext} className="text-xs bg-surface-card border border-surface-border text-slate-400 px-2 py-0.5 rounded-md">
+                {["PDF", "PNG", "JPG", "WEBP", "TIFF", "TXT", "RTF", "CSV"].map((ext) => (
+                  <span key={ext} className="text-xs font-mono bg-[#0A1120] border border-[#123E78]/60 text-[#8CA0BA] px-2 py-0.5 rounded-md">
                     {ext}
                   </span>
                 ))}
-                <span className="text-xs text-slate-500">+ more</span>
               </div>
-              <p className="text-slate-500 text-xs">Max 100 MB per file</p>
+              <p className="text-[#8CA0BA] text-xs font-mono">Max 2 GB per file</p>
             </>
           )}
           {compact && (

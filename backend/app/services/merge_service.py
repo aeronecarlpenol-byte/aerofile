@@ -1,116 +1,107 @@
 """
 AEROFILE Backend — Merge Service
-Universal Merge: combine ANY mix of supported files into one PDF.
-Supports ordering, per-page rotation, and page deletion.
+Delegates merge execution and validation to the Universal Merge Engine.
 """
-import uuid
-import shutil
 from pathlib import Path
 
-import fitz  # PyMuPDF
-
-from app.config import settings
-from app.models.file_models import MergeRequest, PageOperation
-from app.services.convert_service import to_pdf
+from app.engines.merge import MergeFileItem, MergeOptions, MergeResult, get_merge_engine
+from app.models.file_models import MergeRequest, MergeValidationRequest
 from app.services.file_service import get_file_path, get_session
 from app.utils.exceptions import ConversionError, EmptyMergeError
 
 
-def _job_path(job_id: str, filename: str) -> Path:
-    jdir = settings.TEMP_DIR / "jobs" / job_id
-    jdir.mkdir(parents=True, exist_ok=True)
-    return jdir / filename
+def _resolve_items(session_id: str, file_order: list[str]) -> tuple[list[MergeFileItem], list[str]]:
+    session = get_session(session_id)
+    file_map = {f.file_id: f for f in session.files}
+    items: list[MergeFileItem] = []
+    missing_warnings: list[str] = []
+
+    for fid in file_order:
+        meta = file_map.get(fid)
+        if meta is None:
+            missing_warnings.append(f"File ID {fid} not found in session — skipped.")
+            continue
+        try:
+            path = get_file_path(session_id, fid)
+        except FileNotFoundError:
+            missing_warnings.append(f"File {meta.original_name} missing on disk — skipped.")
+            continue
+        items.append(
+            MergeFileItem(
+                file_id=meta.file_id,
+                path=path,
+                original_name=meta.original_name,
+                detected_type=meta.detected_type,
+                size_bytes=meta.size_bytes,
+                page_count=meta.page_count,
+            )
+        )
+    return items, missing_warnings
 
 
-def execute_merge(request: MergeRequest) -> tuple[str, Path, list[str]]:
-    """
-    Merge files in order into a single PDF.
+def _to_engine_options(req_opts, output_format: str, page_ops=None, deleted_pages=None) -> MergeOptions:
+    return MergeOptions(
+        output_format=output_format,
+        page_operations=page_ops or [],
+        deleted_pages=deleted_pages or [],
+        preserve_bookmarks=req_opts.preserve_bookmarks,
+        preserve_metadata=req_opts.preserve_metadata,
+        image_quality=req_opts.image_quality,
+        image_orientation=req_opts.image_orientation,
+        image_sizing=req_opts.image_sizing,
+        add_section_breaks=req_opts.add_section_breaks,
+        preserve_styles=req_opts.preserve_styles,
+        csv_delimiter=req_opts.csv_delimiter,
+        worksheet_mode=req_opts.worksheet_mode,
+        preserve_layouts=req_opts.preserve_layouts,
+        audio_bitrate=req_opts.audio_bitrate,
+        audio_sample_rate=req_opts.audio_sample_rate,
+        audio_channels=req_opts.audio_channels,
+        video_resolution=req_opts.video_resolution,
+        video_codec=req_opts.video_codec,
+        video_quality=req_opts.video_quality,
+    )
 
-    Steps:
-      1. Resolve each file_id → actual file path + detected type
-      2. Convert each to PDF if necessary
-      3. Append all pages into a master PyMuPDF document
-      4. Apply per-page rotations
-      5. Apply page deletions
-      6. Save final PDF
 
-    Returns (job_id, output_path, warnings).
-    """
+def validate_merge(request: MergeValidationRequest) -> dict:
+    engine = get_merge_engine()
+    items, missing_warnings = _resolve_items(request.session_id, request.file_order)
+    out_fmt = request.output_format.value if request.output_format else ""
+    opts = _to_engine_options(request.options, out_fmt)
+    report, groups = engine.validate_files(items, opts)
+    return {
+        "valid": report.valid,
+        "errors": report.errors,
+        "warnings": missing_warnings + report.warnings,
+        "duplicates": report.duplicates,
+        "handler_name": report.handler_name,
+        "recommended_output_format": report.recommended_output_format,
+        "supported_output_formats": report.supported_output_formats,
+        "groups": groups,
+    }
+
+
+def execute_merge_universal(request: MergeRequest) -> MergeResult:
     if not request.file_order:
         raise EmptyMergeError()
 
-    session = get_session(request.session_id)
-    file_map = {f.file_id: f for f in session.files}
+    items, missing_warnings = _resolve_items(request.session_id, request.file_order)
+    if not items:
+        raise ConversionError("None of the requested files exist in the session.")
 
-    job_id = str(uuid.uuid4())
-    out_path = _job_path(job_id, "merged.pdf")
-    warnings: list[str] = []
+    opts = _to_engine_options(
+        request.options,
+        request.output_format.value,
+        page_ops=request.page_operations,
+        deleted_pages=request.deleted_pages,
+    )
+    engine = get_merge_engine()
+    result = engine.merge(items, opts)
+    result.warnings = missing_warnings + result.warnings
+    return result
 
-    # Build rotation lookup: (file_id, 0-based-page-within-file) → angle
-    rotation_map: dict[tuple[str, int], int] = {}
-    for op in request.page_operations:
-        rotation_map[(op.file_id, op.page_index)] = op.rotation
 
-    # Build deletion set: (file_id, 0-based-page-within-file)
-    deleted_set: set[tuple[str, int]] = {
-        (op.file_id, op.page_index) for op in request.deleted_pages
-    }
-
-    master = fitz.open()
-
-    for file_id in request.file_order:
-        meta = file_map.get(file_id)
-        if meta is None:
-            warnings.append(f"File ID {file_id} not found in session — skipped.")
-            continue
-
-        try:
-            src_path = get_file_path(request.session_id, file_id)
-        except FileNotFoundError:
-            warnings.append(f"File {meta.original_name} missing on disk — skipped.")
-            continue
-
-        # Convert to PDF if needed
-        if meta.detected_type != "pdf":
-            try:
-                _, pdf_path = to_pdf(src_path, meta.detected_type)
-            except ConversionError as e:
-                warnings.append(f"Could not convert {meta.original_name}: {e.message}")
-                continue
-        else:
-            pdf_path = src_path
-
-        # Open the per-file PDF
-        try:
-            src_doc = fitz.open(str(pdf_path))
-        except Exception as e:
-            warnings.append(f"Cannot open {meta.original_name} as PDF: {e}")
-            continue
-
-        # Insert pages, applying per-page operations
-        for local_pg_idx in range(src_doc.page_count):
-            # Check deletion
-            if (file_id, local_pg_idx) in deleted_set:
-                continue
-
-            # Insert this page into master
-            master.insert_pdf(src_doc, from_page=local_pg_idx, to_page=local_pg_idx)
-            master_pg_idx = master.page_count - 1
-            master_page = master[master_pg_idx]
-
-            # Apply rotation if specified
-            angle = rotation_map.get((file_id, local_pg_idx), 0)
-            if angle:
-                master_page.set_rotation((master_page.rotation + angle) % 360)
-
-        src_doc.close()
-
-    if master.page_count == 0:
-        master.close()
-        raise ConversionError(
-            "Merge resulted in an empty PDF — all files failed or all pages were deleted."
-        )
-
-    master.save(str(out_path), garbage=4, deflate=True)
-    master.close()
-    return job_id, out_path, warnings
+def execute_merge(request: MergeRequest) -> tuple[str, Path, list[str]]:
+    """Backward-compatible wrapper returning (job_id, output_path, warnings)."""
+    res = execute_merge_universal(request)
+    return res.job_id, res.output_path, res.warnings

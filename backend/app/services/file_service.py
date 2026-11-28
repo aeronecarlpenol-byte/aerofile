@@ -110,7 +110,7 @@ async def save_upload(
                 )
             await f.write(chunk)
 
-    # Count pages for PDFs
+    # Count pages for PDFs (prefer PyMuPDF if available, fall back to pypdf)
     page_count = None
     if detected == "pdf":
         try:
@@ -119,7 +119,13 @@ async def save_upload(
             page_count = doc.page_count
             doc.close()
         except Exception:
-            page_count = None
+            try:
+                from pypdf import PdfReader
+                reader = PdfReader(str(dest_path))
+                if not reader.is_encrypted:
+                    page_count = len(reader.pages)
+            except Exception:
+                page_count = None
 
     uploaded = UploadedFile(
         file_id=file_id,

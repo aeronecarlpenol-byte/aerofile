@@ -3,8 +3,8 @@ import axios from "axios";
 import { BRAND } from "@/lib/brand";
 import type {
   UploadResponse, SessionInfo, JobResult,
-  MergeRequest, ConvertRequest, SplitRequest,
-  CompressRequest, RotateRequest, DeletePagesRequest,
+  MergeRequest, MergeValidationRequest, MergeValidationResult, MergeCapabilities,
+  ConvertRequest, SplitRequest, CompressRequest, RotateRequest, DeletePagesRequest,
 } from "@/types";
 
 const BASE = process.env.NEXT_PUBLIC_API_URL || "";
@@ -27,6 +27,7 @@ export async function uploadFiles(
 
   const { data } = await api.post<UploadResponse>("/api/upload", form, {
     headers: { "Content-Type": "multipart/form-data" },
+    timeout: 0, // Allow large uploads up to 2 GB without premature timeout
     onUploadProgress: (e) => {
       if (onProgress && e.total) {
         onProgress(Math.round((e.loaded / e.total) * 100));
@@ -46,6 +47,16 @@ export async function deleteSession(sessionId: string): Promise<void> {
 }
 
 // ─── Merge ─────────────────────────────────────────────────────────────────────
+
+export async function getMergeCapabilities(): Promise<MergeCapabilities> {
+  const { data } = await api.get<MergeCapabilities>("/api/merge/capabilities");
+  return data;
+}
+
+export async function validateMerge(req: MergeValidationRequest): Promise<MergeValidationResult> {
+  const { data } = await api.post<MergeValidationResult>("/api/merge/validate", req);
+  return data;
+}
 
 export async function mergeFiles(req: MergeRequest): Promise<JobResult> {
   const { data } = await api.post<JobResult>("/api/merge", req);

@@ -35,7 +35,8 @@ export function formatDuration(ms: number): string {
 export function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1_048_576) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / 1_048_576).toFixed(2)} MB`;
+  if (bytes < 1_073_741_824) return `${(bytes / 1_048_576).toFixed(2)} MB`;
+  return `${(bytes / 1_073_741_824).toFixed(2)} GB`;
 }
 
 export const SUPPORTED_MIME_TYPES = [
@@ -50,12 +51,15 @@ export const SUPPORTED_MIME_TYPES = [
   "application/msword",
   "application/vnd.openxmlformats-officedocument.presentationml.presentation",
   "application/vnd.ms-powerpoint",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  "text/csv",
   "text/plain",
   "text/rtf",
+  "application/rtf",
   "text/markdown",
 ];
 
 export const SUPPORTED_EXTENSIONS = [
-  ".pdf", ".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif", ".tiff",
-  ".docx", ".doc", ".pptx", ".ppt", ".txt", ".rtf", ".md",
+  ".pdf", ".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif", ".tiff", ".tif",
+  ".docx", ".doc", ".pptx", ".ppt", ".xlsx", ".csv", ".txt", ".rtf", ".md",
 ];

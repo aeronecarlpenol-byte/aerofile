@@ -3,9 +3,14 @@
 export type FileType =
   | "pdf" | "png" | "jpg" | "jpeg" | "webp"
   | "bmp" | "gif" | "tiff" | "docx" | "doc"
-  | "pptx" | "ppt" | "txt" | "rtf" | "odt" | "odp";
+  | "pptx" | "ppt" | "xlsx" | "csv" | "txt" | "rtf"
+  | "odt" | "odp" | "mp3" | "wav" | "flac"
+  | "mp4" | "mov" | "mkv" | "webm";
 
-export type OutputFormat = "pdf" | "docx" | "txt" | "png" | "jpg";
+export type OutputFormat =
+  | "pdf" | "docx" | "txt" | "rtf" | "csv" | "xlsx"
+  | "pptx" | "png" | "jpg" | "tiff" | "mp3" | "wav"
+  | "flac" | "mp4" | "mov" | "mkv" | "webm";
 
 export interface UploadedFile {
   file_id: string;
@@ -47,12 +52,75 @@ export interface PageOperation {
   rotation?: number;  // 0, 90, 180, 270
 }
 
+export interface MergeConfigOptions {
+  preserve_bookmarks?: boolean;
+  preserve_metadata?: boolean;
+  image_quality?: number;
+  image_orientation?: "auto" | "portrait" | "landscape";
+  image_sizing?: "original" | "fit_a4" | "match_first";
+  add_section_breaks?: boolean;
+  preserve_styles?: boolean;
+  csv_delimiter?: string;
+  worksheet_mode?: "separate" | "append";
+  preserve_layouts?: boolean;
+  audio_bitrate?: string;
+  audio_sample_rate?: number;
+  audio_channels?: number;
+  video_resolution?: string;
+  video_codec?: string;
+  video_quality?: number;
+}
+
 export interface MergeRequest {
   session_id: string;
   file_order: string[];
   page_operations: PageOperation[];
   output_format: OutputFormat;
   deleted_pages: PageOperation[];
+  options?: MergeConfigOptions;
+}
+
+export interface MergeValidationRequest {
+  session_id: string;
+  file_order: string[];
+  output_format?: OutputFormat;
+  options?: MergeConfigOptions;
+}
+
+export interface MergeGroup {
+  group_id: string;
+  category: string;
+  handler_name: string;
+  recommended_output_format: OutputFormat;
+  supported_output_formats: OutputFormat[];
+  file_ids: string[];
+  filenames: string[];
+}
+
+export interface MergeValidationResult {
+  valid: boolean;
+  errors: string[];
+  warnings: string[];
+  duplicates: string[];
+  handler_name?: string;
+  recommended_output_format?: OutputFormat;
+  supported_output_formats: OutputFormat[];
+  groups: MergeGroup[];
+}
+
+export interface MergeCapabilities {
+  enabled_formats: string[];
+  handlers: {
+    handler: string;
+    category: string;
+    input_formats: string[];
+    output_formats: OutputFormat[];
+  }[];
+  unavailable_handlers: {
+    handler: string;
+    category: string;
+    reason: string;
+  }[];
 }
 
 export interface ConvertRequest {

@@ -16,10 +16,10 @@ class Settings(BaseSettings):
     BASE_DIR: Path = Path(__file__).parent.parent
     TEMP_DIR: Path = BASE_DIR / "temp"
 
-    # Upload limits
-    MAX_FILE_SIZE: int = 100 * 1024 * 1024       # 100 MB per file
-    MAX_SESSION_SIZE: int = 500 * 1024 * 1024    # 500 MB total per session
-    MAX_FILES_PER_SESSION: int = 20
+    # Upload limits (2 GB max per file, 4 GB per session)
+    MAX_FILE_SIZE: int = 2 * 1024 * 1024 * 1024       # 2 GB per file
+    MAX_SESSION_SIZE: int = 4 * 1024 * 1024 * 1024    # 4 GB total per session
+    MAX_FILES_PER_SESSION: int = 50
 
     # Session lifetime in seconds
     SESSION_TTL: int = 3600  # 1 hour
