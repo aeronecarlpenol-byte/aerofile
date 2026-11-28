@@ -15,7 +15,7 @@ export function AerofileLogo({ size = 32, className }: AerofileLogoProps) {
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={cn("flex-shrink-0", className)}
-      aria-label="AEROFILE logo"
+      aria-label="AeroFile logo"
     >
       <defs>
         <linearGradient id="aerofile-grad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">

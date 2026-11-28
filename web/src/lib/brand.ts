@@ -1,7 +1,7 @@
-// AEROFILE — Centralized Brand Configuration
+// AeroFile — Centralized Brand Configuration
 
 export const BRAND = {
-  name: "AEROFILE",
+  name: "AeroFile",
   tagline: "Simplifying Every Format.",
   description:
     "Your all-in-one workspace for merging, converting, editing, and organizing documents. Bring different formats together through one seamless experience.",
@@ -25,7 +25,7 @@ export const BRAND = {
     favicon: "/favicon.svg",
   },
   metadata: {
-    title: "AEROFILE — Simplifying Every Format.",
+    title: "AeroFile — Simplifying Every Format.",
     description:
       "Your all-in-one workspace for merging, converting, editing, and organizing documents. By Aerone Carl P. Peñol.",
   },
