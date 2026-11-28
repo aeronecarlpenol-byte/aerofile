@@ -28,7 +28,7 @@ function QueueItem({ item, onRemove }: { item: UploadQueueItem; onRemove?: (id: 
 
   return (
     <div className={cn(
-      "flex items-center gap-3 bg-[#060913] border border-[#123E78]/65 rounded-xl px-4 py-3",
+      "flex items-center gap-3 bg-[#09090B] border border-[#37333E]/65 rounded-xl px-4 py-3",
       "transition-all duration-200",
       item.status === "error" && "border-[#EF4444]/40 bg-[#EF4444]/5",
       item.status === "done" && "border-[#10B981]/35",

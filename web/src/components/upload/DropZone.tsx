@@ -36,9 +36,9 @@ export function DropZone({ onFiles, disabled, className, compact }: DropZoneProp
       <div
         {...getRootProps()}
         className={cn(
-          "border-2 border-dashed rounded-xl transition-all duration-200 cursor-pointer bg-[#060913]/70",
-          "border-[#123E78]/70 hover:border-[#1677FF] hover:bg-[#0E1A32]/50",
-          isDragActive && "border-[#42C8FF] bg-[#1677FF]/10 scale-[1.01]",
+          "border-2 border-dashed rounded-xl transition-all duration-200 cursor-pointer bg-[#09090B]/70",
+          "border-[#37333E]/70 hover:border-[#B9A0E6] hover:bg-[#1B191F]/50",
+          isDragActive && "border-[#D3BEF5] bg-[#B9A0E6]/10 scale-[1.01]",
           disabled && "opacity-40 cursor-not-allowed pointer-events-none",
           compact ? "p-6" : "p-10"
         )}
@@ -46,9 +46,9 @@ export function DropZone({ onFiles, disabled, className, compact }: DropZoneProp
         <input {...getInputProps()} />
         <div className="flex flex-col items-center gap-3 text-center">
           <div className={cn(
-            "rounded-xl border border-[#123E78] flex items-center justify-center",
+            "rounded-xl border border-[#37333E] flex items-center justify-center",
             "transition-colors",
-            isDragActive ? "bg-[#1677FF]/20 border-[#42C8FF] text-[#42C8FF]" : "bg-[#0A1120] text-[#42C8FF]",
+            isDragActive ? "bg-[#B9A0E6]/20 border-[#D3BEF5] text-[#D3BEF5]" : "bg-[#111113] text-[#D3BEF5]",
             compact ? "w-11 h-11" : "w-14 h-14"
           )}>
             <Upload size={compact ? 18 : 24} />
@@ -56,21 +56,21 @@ export function DropZone({ onFiles, disabled, className, compact }: DropZoneProp
           {!compact && (
             <>
               <div>
-                <p className="text-[#F1F5F9] font-semibold text-base">
+                <p className="text-[#F6F3EF] font-semibold text-base">
                   {isDragActive ? "Drop files here" : "Drag & drop files"}
                 </p>
-                <p className="text-[#8CA0BA] text-sm mt-1">
-                  or <span className="text-[#42C8FF] font-medium">click to browse</span>
+                <p className="text-[#C5C0CA] text-sm mt-1">
+                  or <span className="text-[#D3BEF5] font-medium">click to browse</span>
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5 justify-center max-w-sm">
                 {["PDF", "PNG", "JPG", "WEBP", "TIFF", "TXT", "RTF", "CSV"].map((ext) => (
-                  <span key={ext} className="text-xs font-mono bg-[#0A1120] border border-[#123E78]/60 text-[#8CA0BA] px-2 py-0.5 rounded-md">
+                  <span key={ext} className="text-xs font-mono bg-[#111113] border border-[#37333E]/60 text-[#C5C0CA] px-2 py-0.5 rounded-md">
                     {ext}
                   </span>
                 ))}
               </div>
-              <p className="text-[#8CA0BA] text-xs font-mono">Max 2 GB per file</p>
+              <p className="text-[#C5C0CA] text-xs font-mono">Max 2 GB per file</p>
             </>
           )}
           {compact && (

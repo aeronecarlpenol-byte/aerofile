@@ -247,10 +247,10 @@ export default function MergePage() {
       />
 
       {capabilities && (
-        <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#8CA0BA] bg-[#0A1120]/70 border border-[#123E78]/50 rounded-xl px-4 py-2.5">
-          <span className="text-[#42C8FF] font-semibold">ACTIVE FORMATS:</span>
+        <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#C5C0CA] bg-[#111113]/70 border border-[#37333E]/50 rounded-xl px-4 py-2.5">
+          <span className="text-[#D3BEF5] font-semibold">ACTIVE FORMATS:</span>
           {capabilities.enabled_formats.map((fmt) => (
-            <span key={fmt} className="px-2 py-0.5 rounded bg-[#05060A] border border-[#123E78]/60 text-[#F1F5F9] uppercase">
+            <span key={fmt} className="px-2 py-0.5 rounded bg-[#080809] border border-[#37333E]/60 text-[#F6F3EF] uppercase">
               {fmt}
             </span>
           ))}
@@ -268,10 +268,10 @@ export default function MergePage() {
             <div className="flex items-center gap-3">
               <button
                 onClick={toggleSelectAll}
-                className="inline-flex items-center gap-1.5 text-xs font-mono text-[#8CA0BA] hover:text-[#42C8FF] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-mono text-[#C5C0CA] hover:text-[#D3BEF5] transition-colors"
               >
                 {selectedIds.size === filesList.length
-                  ? <CheckSquare size={15} className="text-[#42C8FF]" />
+                  ? <CheckSquare size={15} className="text-[#D3BEF5]" />
                   : <Square size={15} />}
                 Select All ({filesList.length})
               </button>
@@ -323,8 +323,8 @@ export default function MergePage() {
                 </div>
               ))}
               {validation.groups.length > 1 && (
-                <div className="pt-2 border-t border-[#123E78]/40 space-y-2">
-                  <p className="text-xs font-mono text-[#42C8FF] flex items-center gap-1.5">
+                <div className="pt-2 border-t border-[#37333E]/40 space-y-2">
+                  <p className="text-xs font-mono text-[#D3BEF5] flex items-center gap-1.5">
                     <Layers size={13} /> COMPATIBLE MERGE GROUPS DETECTED:
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -332,7 +332,7 @@ export default function MergePage() {
                       <button
                         key={g.group_id}
                         onClick={() => keepOnlyGroup(g.file_ids, g.recommended_output_format)}
-                        className="text-xs bg-[#0D1729] hover:bg-[#123E78]/50 border border-[#123E78] text-[#F1F5F9] px-3 py-1.5 rounded-lg transition-colors"
+                        className="text-xs bg-[#19181C] hover:bg-[#37333E]/50 border border-[#37333E] text-[#F6F3EF] px-3 py-1.5 rounded-lg transition-colors"
                       >
                         Use {g.handler_name.toUpperCase()} group ({g.file_ids.length} files → .{g.recommended_output_format})
                       </button>
@@ -348,16 +348,16 @@ export default function MergePage() {
             <Card className="p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <p className="text-xs font-mono uppercase tracking-wider text-[#42C8FF]">
+                  <p className="text-xs font-mono uppercase tracking-wider text-[#D3BEF5]">
                     Merge Configuration · {handlerName?.toUpperCase()}
                   </p>
-                  <p className="text-xs text-[#8CA0BA] mt-0.5">
+                  <p className="text-xs text-[#C5C0CA] mt-0.5">
                     Tailored settings for the detected format group.
                   </p>
                 </div>
                 {validation.supported_output_formats.length > 1 && (
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono text-[#8CA0BA]">Output:</span>
+                    <span className="text-xs font-mono text-[#C5C0CA]">Output:</span>
                     {validation.supported_output_formats.map((fmt) => (
                       <button
                         key={fmt}
@@ -365,8 +365,8 @@ export default function MergePage() {
                         className={cn(
                           "px-3 py-1 rounded-lg text-xs font-mono uppercase border transition-colors",
                           outputFormat === fmt
-                            ? "bg-[#1677FF] border-[#42C8FF] text-white"
-                            : "bg-[#05060A] border-[#123E78] text-[#8CA0BA] hover:text-[#F1F5F9]"
+                            ? "bg-[#B9A0E6] border-[#D3BEF5] text-white"
+                            : "bg-[#080809] border-[#37333E] text-[#C5C0CA] hover:text-[#F6F3EF]"
                         )}
                       >
                         {fmt}
@@ -379,23 +379,23 @@ export default function MergePage() {
               {/* PDF options */}
               {handlerName === "pdf" && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                  <label className="flex items-center gap-2.5 bg-[#05060A]/60 border border-[#123E78]/50 rounded-lg px-3 py-2.5 cursor-pointer">
+                  <label className="flex items-center gap-2.5 bg-[#080809]/60 border border-[#37333E]/50 rounded-lg px-3 py-2.5 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={Boolean(options.preserve_bookmarks)}
                       onChange={(e) => setOptions((o) => ({ ...o, preserve_bookmarks: e.target.checked }))}
-                      className="accent-[#1677FF]"
+                      className="accent-[#B9A0E6]"
                     />
-                    <span className="text-[#F1F5F9] text-xs">Preserve bookmarks &amp; outlines</span>
+                    <span className="text-[#F6F3EF] text-xs">Preserve bookmarks &amp; outlines</span>
                   </label>
-                  <label className="flex items-center gap-2.5 bg-[#05060A]/60 border border-[#123E78]/50 rounded-lg px-3 py-2.5 cursor-pointer">
+                  <label className="flex items-center gap-2.5 bg-[#080809]/60 border border-[#37333E]/50 rounded-lg px-3 py-2.5 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={Boolean(options.preserve_metadata)}
                       onChange={(e) => setOptions((o) => ({ ...o, preserve_metadata: e.target.checked }))}
-                      className="accent-[#1677FF]"
+                      className="accent-[#B9A0E6]"
                     />
-                    <span className="text-[#F1F5F9] text-xs">Preserve source document metadata</span>
+                    <span className="text-[#F6F3EF] text-xs">Preserve source document metadata</span>
                   </label>
                 </div>
               )}
@@ -403,36 +403,36 @@ export default function MergePage() {
               {/* Image options */}
               {handlerName === "image" && (
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                  <div className="bg-[#05060A]/60 border border-[#123E78]/50 rounded-lg p-3 space-y-1.5">
-                    <div className="flex justify-between font-mono text-[#8CA0BA]">
+                  <div className="bg-[#080809]/60 border border-[#37333E]/50 rounded-lg p-3 space-y-1.5">
+                    <div className="flex justify-between font-mono text-[#C5C0CA]">
                       <span>Quality</span>
-                      <span className="text-[#42C8FF]">{options.image_quality}%</span>
+                      <span className="text-[#D3BEF5]">{options.image_quality}%</span>
                     </div>
                     <input
                       type="range" min={50} max={100}
                       value={options.image_quality ?? 92}
                       onChange={(e) => setOptions((o) => ({ ...o, image_quality: Number(e.target.value) }))}
-                      className="w-full accent-[#1677FF]"
+                      className="w-full accent-[#B9A0E6]"
                     />
                   </div>
-                  <div className="bg-[#05060A]/60 border border-[#123E78]/50 rounded-lg p-3 space-y-1.5">
-                    <span className="font-mono text-[#8CA0BA] block">Orientation</span>
+                  <div className="bg-[#080809]/60 border border-[#37333E]/50 rounded-lg p-3 space-y-1.5">
+                    <span className="font-mono text-[#C5C0CA] block">Orientation</span>
                     <select
                       value={options.image_orientation}
                       onChange={(e) => setOptions((o) => ({ ...o, image_orientation: e.target.value as any }))}
-                      className="w-full bg-[#0A1120] border border-[#123E78] rounded-md px-2 py-1 text-[#F1F5F9]"
+                      className="w-full bg-[#111113] border border-[#37333E] rounded-md px-2 py-1 text-[#F6F3EF]"
                     >
                       <option value="auto">Auto (Preserve Original)</option>
                       <option value="portrait">Force Portrait</option>
                       <option value="landscape">Force Landscape</option>
                     </select>
                   </div>
-                  <div className="bg-[#05060A]/60 border border-[#123E78]/50 rounded-lg p-3 space-y-1.5">
-                    <span className="font-mono text-[#8CA0BA] block">Dimensions</span>
+                  <div className="bg-[#080809]/60 border border-[#37333E]/50 rounded-lg p-3 space-y-1.5">
+                    <span className="font-mono text-[#C5C0CA] block">Dimensions</span>
                     <select
                       value={options.image_sizing}
                       onChange={(e) => setOptions((o) => ({ ...o, image_sizing: e.target.value as any }))}
-                      className="w-full bg-[#0A1120] border border-[#123E78] rounded-md px-2 py-1 text-[#F1F5F9]"
+                      className="w-full bg-[#111113] border border-[#37333E] rounded-md px-2 py-1 text-[#F6F3EF]"
                     >
                       <option value="original">Original Aspect &amp; Size</option>
                       <option value="fit_a4">Fit to A4 Canvas</option>
@@ -444,21 +444,21 @@ export default function MergePage() {
 
               {/* Document options */}
               {handlerName === "document" && (
-                <label className="flex items-center gap-2.5 bg-[#05060A]/60 border border-[#123E78]/50 rounded-lg px-3 py-2.5 cursor-pointer text-xs">
+                <label className="flex items-center gap-2.5 bg-[#080809]/60 border border-[#37333E]/50 rounded-lg px-3 py-2.5 cursor-pointer text-xs">
                   <input
                     type="checkbox"
                     checked={Boolean(options.add_section_breaks)}
                     onChange={(e) => setOptions((o) => ({ ...o, add_section_breaks: e.target.checked }))}
-                    className="accent-[#1677FF]"
+                    className="accent-[#B9A0E6]"
                   />
-                  <span className="text-[#F1F5F9]">Insert section / page breaks between merged documents</span>
+                  <span className="text-[#F6F3EF]">Insert section / page breaks between merged documents</span>
                 </label>
               )}
 
               {/* Spreadsheet options */}
               {handlerName === "spreadsheet" && (
                 <div className="flex items-center gap-3 text-xs">
-                  <span className="font-mono text-[#8CA0BA]">CSV Delimiter:</span>
+                  <span className="font-mono text-[#C5C0CA]">CSV Delimiter:</span>
                   {[{ label: "Comma (,)", val: "," }, { label: "Semicolon (;)", val: ";" }, { label: "Tab (\\t)", val: "\t" }].map((d) => (
                     <button
                       key={d.label}
@@ -466,8 +466,8 @@ export default function MergePage() {
                       className={cn(
                         "px-2.5 py-1 rounded-md border font-mono",
                         options.csv_delimiter === d.val
-                          ? "bg-[#1677FF] border-[#42C8FF] text-white"
-                          : "bg-[#05060A] border-[#123E78] text-[#8CA0BA]"
+                          ? "bg-[#B9A0E6] border-[#D3BEF5] text-white"
+                          : "bg-[#080809] border-[#37333E] text-[#C5C0CA]"
                       )}
                     >
                       {d.label}
@@ -502,15 +502,15 @@ export default function MergePage() {
 
       {/* Result Card */}
       {result && (
-        <Card className="p-6 border-[#42C8FF]/40 bg-[#0A1120] space-y-4">
+        <Card className="p-6 border-[#D3BEF5]/40 bg-[#111113] space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-[#10B981]/15 border border-[#10B981]/30 flex items-center justify-center text-[#34D399]">
                 <CheckCircle2 size={20} />
               </div>
               <div>
-                <p className="font-semibold text-[#F1F5F9]">{result.output_filename}</p>
-                <p className="text-xs font-mono text-[#8CA0BA]">
+                <p className="font-semibold text-[#F6F3EF]">{result.output_filename}</p>
+                <p className="text-xs font-mono text-[#C5C0CA]">
                   {result.output_format.toUpperCase()} · {formatBytes(result.size_bytes)}
                   {result.page_count ? ` · ${result.page_count} page(s)` : ""}
                 </p>
@@ -532,7 +532,7 @@ export default function MergePage() {
           </div>
 
           {result.warnings.length > 0 && (
-            <div className="border-t border-[#123E78]/40 pt-3 space-y-1">
+            <div className="border-t border-[#37333E]/40 pt-3 space-y-1">
               {result.warnings.map((w, i) => (
                 <p key={i} className="text-xs text-amber-300 flex items-center gap-1.5">
                   <AlertTriangle size={12} /> {w}
@@ -574,8 +574,8 @@ function SortableMergeRow({
       ref={setNodeRef}
       style={style}
       className={cn(
-        "flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 p-3 sm:p-3.5 rounded-xl bg-[#0A1120] border transition-colors",
-        selected ? "border-[#42C8FF]/60" : "border-[#123E78]/60",
+        "flex flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 p-3 sm:p-3.5 rounded-xl bg-[#111113] border transition-colors",
+        selected ? "border-[#D3BEF5]/60" : "border-[#37333E]/60",
         isDragging && "opacity-60 shadow-glow"
       )}
     >
@@ -584,19 +584,19 @@ function SortableMergeRow({
         checked={selected}
         onChange={onToggleSelect}
         aria-label={`Select ${file.original_name}`}
-        className="accent-[#1677FF] cursor-pointer w-4 h-4"
+        className="accent-[#B9A0E6] cursor-pointer w-4 h-4"
       />
 
       <button
         {...attributes}
         {...listeners}
-        className="text-[#8CA0BA] hover:text-[#F1F5F9] cursor-grab active:cursor-grabbing p-1.5 touch-none"
+        className="text-[#C5C0CA] hover:text-[#F6F3EF] cursor-grab active:cursor-grabbing p-1.5 touch-none"
         title="Drag to reorder"
       >
         <GripVertical size={16} />
       </button>
 
-      <span className="text-xs font-mono text-[#42C8FF] w-7">
+      <span className="text-xs font-mono text-[#D3BEF5] w-7">
         #{String(index + 1).padStart(2, "0")}
       </span>
 
@@ -615,7 +615,7 @@ function SortableMergeRow({
         <button
           onClick={onMoveUp}
           disabled={index === 0}
-          className="p-2 rounded-lg text-[#8CA0BA] hover:text-[#F1F5F9] hover:bg-[#0E1A32] disabled:opacity-30"
+          className="p-2 rounded-lg text-[#C5C0CA] hover:text-[#F6F3EF] hover:bg-[#1B191F] disabled:opacity-30"
           title="Move up"
         >
           <ArrowUp size={15} />
@@ -623,14 +623,14 @@ function SortableMergeRow({
         <button
           onClick={onMoveDown}
           disabled={index === total - 1}
-          className="p-2 rounded-lg text-[#8CA0BA] hover:text-[#F1F5F9] hover:bg-[#0E1A32] disabled:opacity-30"
+          className="p-2 rounded-lg text-[#C5C0CA] hover:text-[#F6F3EF] hover:bg-[#1B191F] disabled:opacity-30"
           title="Move down"
         >
           <ArrowDown size={15} />
         </button>
         <button
           onClick={onRemove}
-          className="p-2 rounded-lg text-[#8CA0BA] hover:text-red-400 hover:bg-red-500/10"
+          className="p-2 rounded-lg text-[#C5C0CA] hover:text-red-400 hover:bg-red-500/10"
           title="Remove file"
         >
           <Trash2 size={15} />
@@ -638,8 +638,8 @@ function SortableMergeRow({
       </div>
 
       <div className="w-full sm:w-auto sm:flex-1 min-w-0 pl-1 sm:pl-0">
-        <p className="text-sm font-medium text-[#F1F5F9] truncate">{file.original_name}</p>
-        <p className="text-xs font-mono text-[#8CA0BA]">
+        <p className="text-sm font-medium text-[#F6F3EF] truncate">{file.original_name}</p>
+        <p className="text-xs font-mono text-[#C5C0CA]">
           {formatBytes(file.size_bytes)}
           {file.page_count ? ` · ${file.page_count} page(s)` : ""}
         </p>

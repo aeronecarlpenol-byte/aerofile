@@ -20,21 +20,21 @@ export function AerofileLogo({ size = 32, className }: AerofileLogoProps) {
       <defs>
         <linearGradient id="aerofile-grad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#7C3AED" />
-          <stop offset="55%" stopColor="#1677FF" />
-          <stop offset="100%" stopColor="#38BDF8" />
+          <stop offset="55%" stopColor="#B9A0E6" />
+          <stop offset="100%" stopColor="#D3BEF5" />
         </linearGradient>
       </defs>
       {/* Folded document frame */}
       <path
         d="M10 4H24L32 12V32C32 34.2091 30.2091 36 28 36H10C7.79086 36 6 34.2091 6 32V8C6 5.79086 7.79086 4 10 4Z"
-        fill="#0A1120"
+        fill="#111113"
         stroke="url(#aerofile-grad)"
         strokeWidth="2.2"
       />
       {/* Document corner fold */}
       <path
         d="M24 4V10C24 11.1046 24.8954 12 26 12H32"
-        stroke="#38BDF8"
+        stroke="#D3BEF5"
         strokeWidth="1.8"
         strokeLinecap="round"
       />

@@ -178,8 +178,8 @@ export default function PdfToolsPage() {
         <div className="space-y-5">
           <Card className="p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold text-[#F1F5F9]">{uploadedFile.original_name}</p>
-              <p className="text-xs font-mono text-[#8CA0BA]">
+              <p className="text-sm font-semibold text-[#F6F3EF]">{uploadedFile.original_name}</p>
+              <p className="text-xs font-mono text-[#C5C0CA]">
                 {formatBytes(uploadedFile.size_bytes)}
                 {uploadedFile.page_count ? ` · ${uploadedFile.page_count} page(s)` : ""}
               </p>
@@ -201,8 +201,8 @@ export default function PdfToolsPage() {
                 className={cn(
                   "px-3.5 py-1.5 rounded-lg text-xs font-mono uppercase border transition-colors",
                   category === c.id
-                    ? "bg-[#1677FF] border-[#42C8FF] text-white"
-                    : "bg-[#0A1120] border-[#123E78] text-[#8CA0BA] hover:text-[#F1F5F9]"
+                    ? "bg-[#B9A0E6] border-[#D3BEF5] text-white"
+                    : "bg-[#111113] border-[#37333E] text-[#C5C0CA] hover:text-[#F6F3EF]"
                 )}
               >
                 {c.label}
@@ -219,15 +219,15 @@ export default function PdfToolsPage() {
                 className={cn(
                   "text-left p-3.5 rounded-xl border transition-all",
                   activeTool === id
-                    ? "bg-[#0E1A32] border-[#42C8FF]/70 shadow-glow"
-                    : "bg-[#0A1120] border-[#123E78]/60 hover:border-[#1677FF]"
+                    ? "bg-[#1B191F] border-[#D3BEF5]/70 shadow-glow"
+                    : "bg-[#111113] border-[#37333E]/60 hover:border-[#B9A0E6]"
                 )}
               >
-                <div className="flex items-center gap-2 text-[#42C8FF] mb-1">
+                <div className="flex items-center gap-2 text-[#D3BEF5] mb-1">
                   <Icon size={15} />
-                  <span className="text-sm font-semibold text-[#F1F5F9]">{label}</span>
+                  <span className="text-sm font-semibold text-[#F6F3EF]">{label}</span>
                 </div>
-                <p className="text-xs text-[#8CA0BA]">{desc}</p>
+                <p className="text-xs text-[#C5C0CA]">{desc}</p>
               </button>
             ))}
           </div>
@@ -236,7 +236,7 @@ export default function PdfToolsPage() {
           <Card className="p-5 space-y-4">
             {(activeTool === "rotate" || activeTool === "delete" || activeTool === "extract" || activeTool === "reorder" || activeTool === "duplicate" || activeTool === "split" || activeTool === "blank_pages") && (
               <div className="space-y-1.5">
-                <label className="text-xs font-mono text-[#8CA0BA] block">
+                <label className="text-xs font-mono text-[#C5C0CA] block">
                   {activeTool === "rotate" ? "Pages (comma-separated, blank = all)"
                    : activeTool === "split" ? "Split before pages (e.g. 3, 6)"
                    : activeTool === "reorder" ? "New page order (e.g. 3, 1, 2)"
@@ -248,7 +248,7 @@ export default function PdfToolsPage() {
                   value={pageInput}
                   onChange={(e) => setPageInput(e.target.value)}
                   placeholder="e.g. 1, 2, 3"
-                  className="w-full bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-sm text-[#F1F5F9] font-mono"
+                  className="w-full bg-[#080809] border border-[#37333E] rounded-lg px-3 py-2 text-sm text-[#F6F3EF] font-mono"
                 />
               </div>
             )}
@@ -261,7 +261,7 @@ export default function PdfToolsPage() {
                     onClick={() => setRotateAngle(ang)}
                     className={cn(
                       "px-3 py-1.5 rounded-lg text-xs font-mono border",
-                      rotateAngle === ang ? "bg-[#1677FF] border-[#42C8FF] text-white" : "bg-[#05060A] border-[#123E78] text-[#8CA0BA]"
+                      rotateAngle === ang ? "bg-[#B9A0E6] border-[#D3BEF5] text-white" : "bg-[#080809] border-[#37333E] text-[#C5C0CA]"
                     )}
                   >
                     {ang}°
@@ -282,7 +282,7 @@ export default function PdfToolsPage() {
                     onClick={() => setCompressPreset(p.id as any)}
                     className={cn(
                       "p-2.5 rounded-lg text-xs font-mono border",
-                      compressPreset === p.id ? "bg-[#1677FF] border-[#42C8FF] text-white" : "bg-[#05060A] border-[#123E78] text-[#8CA0BA]"
+                      compressPreset === p.id ? "bg-[#B9A0E6] border-[#D3BEF5] text-white" : "bg-[#080809] border-[#37333E] text-[#C5C0CA]"
                     )}
                   >
                     {p.label}
@@ -294,16 +294,16 @@ export default function PdfToolsPage() {
             {activeTool === "page_numbers" && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div>
-                  <label className="font-mono text-[#8CA0BA] block mb-1">Position</label>
-                  <select value={numberPos} onChange={(e) => setNumberPos(e.target.value)} className="w-full bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-[#F1F5F9]">
+                  <label className="font-mono text-[#C5C0CA] block mb-1">Position</label>
+                  <select value={numberPos} onChange={(e) => setNumberPos(e.target.value)} className="w-full bg-[#080809] border border-[#37333E] rounded-lg px-3 py-2 text-[#F6F3EF]">
                     <option value="bottom_center">Bottom Center</option>
                     <option value="bottom_right">Bottom Right</option>
                     <option value="top_right">Top Right</option>
                   </select>
                 </div>
                 <div>
-                  <label className="font-mono text-[#8CA0BA] block mb-1">Start Number</label>
-                  <input type="number" min={1} value={startNum} onChange={(e) => setStartNum(Number(e.target.value))} className="w-full bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-[#F1F5F9]" />
+                  <label className="font-mono text-[#C5C0CA] block mb-1">Start Number</label>
+                  <input type="number" min={1} value={startNum} onChange={(e) => setStartNum(Number(e.target.value))} className="w-full bg-[#080809] border border-[#37333E] rounded-lg px-3 py-2 text-[#F6F3EF]" />
                 </div>
               </div>
             )}
@@ -311,39 +311,39 @@ export default function PdfToolsPage() {
             {activeTool === "watermark" && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div>
-                  <label className="font-mono text-[#8CA0BA] block mb-1">Watermark Text</label>
-                  <input type="text" value={watermarkText} onChange={(e) => setWatermarkText(e.target.value)} className="w-full bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-[#F1F5F9]" />
+                  <label className="font-mono text-[#C5C0CA] block mb-1">Watermark Text</label>
+                  <input type="text" value={watermarkText} onChange={(e) => setWatermarkText(e.target.value)} className="w-full bg-[#080809] border border-[#37333E] rounded-lg px-3 py-2 text-[#F6F3EF]" />
                 </div>
                 <div>
-                  <label className="font-mono text-[#8CA0BA] block mb-1">Opacity ({Math.round(watermarkOpacity * 100)}%)</label>
-                  <input type="range" min={0.1} max={0.8} step={0.05} value={watermarkOpacity} onChange={(e) => setWatermarkOpacity(Number(e.target.value))} className="w-full accent-[#1677FF] mt-2" />
+                  <label className="font-mono text-[#C5C0CA] block mb-1">Opacity ({Math.round(watermarkOpacity * 100)}%)</label>
+                  <input type="range" min={0.1} max={0.8} step={0.05} value={watermarkOpacity} onChange={(e) => setWatermarkOpacity(Number(e.target.value))} className="w-full accent-[#B9A0E6] mt-2" />
                 </div>
               </div>
             )}
 
             {activeTool === "blank_pages" && (
               <div>
-                <label className="font-mono text-xs text-[#8CA0BA] block mb-1">Blank Pages to Insert</label>
-                <input type="number" min={1} max={20} value={blankCount} onChange={(e) => setBlankCount(Number(e.target.value))} className="w-32 bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-sm text-[#F1F5F9]" />
+                <label className="font-mono text-xs text-[#C5C0CA] block mb-1">Blank Pages to Insert</label>
+                <input type="number" min={1} max={20} value={blankCount} onChange={(e) => setBlankCount(Number(e.target.value))} className="w-32 bg-[#080809] border border-[#37333E] rounded-lg px-3 py-2 text-sm text-[#F6F3EF]" />
               </div>
             )}
 
             {(activeTool === "protect" || activeTool === "unlock") && (
               <div className="space-y-3 text-xs">
                 <div>
-                  <label className="font-mono text-[#8CA0BA] block mb-1">
+                  <label className="font-mono text-[#C5C0CA] block mb-1">
                     {activeTool === "protect" ? "Set Password" : "Current Authorized Password"}
                   </label>
-                  <input type="password" value={pdfPassword} onChange={(e) => setPdfPassword(e.target.value)} className="w-full bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-sm text-[#F1F5F9]" />
+                  <input type="password" value={pdfPassword} onChange={(e) => setPdfPassword(e.target.value)} className="w-full bg-[#080809] border border-[#37333E] rounded-lg px-3 py-2 text-sm text-[#F6F3EF]" />
                 </div>
                 {activeTool === "protect" && (
                   <div className="flex flex-wrap gap-4">
-                    <label className="flex items-center gap-2 text-[#F1F5F9]">
-                      <input type="checkbox" checked={allowPrint} onChange={(e) => setAllowPrint(e.target.checked)} className="accent-[#1677FF]" />
+                    <label className="flex items-center gap-2 text-[#F6F3EF]">
+                      <input type="checkbox" checked={allowPrint} onChange={(e) => setAllowPrint(e.target.checked)} className="accent-[#B9A0E6]" />
                       Allow Printing
                     </label>
-                    <label className="flex items-center gap-2 text-[#F1F5F9]">
-                      <input type="checkbox" checked={allowCopy} onChange={(e) => setAllowCopy(e.target.checked)} className="accent-[#1677FF]" />
+                    <label className="flex items-center gap-2 text-[#F6F3EF]">
+                      <input type="checkbox" checked={allowCopy} onChange={(e) => setAllowCopy(e.target.checked)} className="accent-[#B9A0E6]" />
                       Allow Copying
                     </label>
                   </div>
@@ -354,11 +354,11 @@ export default function PdfToolsPage() {
             {activeTool === "metadata" && (
               <div className="space-y-3 text-xs">
                 {loadedMeta && (
-                  <p className="font-mono text-[#42C8FF]">Current keys: {Object.keys(loadedMeta).join(", ") || "None"}</p>
+                  <p className="font-mono text-[#D3BEF5]">Current keys: {Object.keys(loadedMeta).join(", ") || "None"}</p>
                 )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <input type="text" placeholder="Title" value={metaTitle} onChange={(e) => setMetaTitle(e.target.value)} className="bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-[#F1F5F9]" />
-                  <input type="text" placeholder="Author" value={metaAuthor} onChange={(e) => setMetaAuthor(e.target.value)} className="bg-[#05060A] border border-[#123E78] rounded-lg px-3 py-2 text-[#F1F5F9]" />
+                  <input type="text" placeholder="Title" value={metaTitle} onChange={(e) => setMetaTitle(e.target.value)} className="bg-[#080809] border border-[#37333E] rounded-lg px-3 py-2 text-[#F6F3EF]" />
+                  <input type="text" placeholder="Author" value={metaAuthor} onChange={(e) => setMetaAuthor(e.target.value)} className="bg-[#080809] border border-[#37333E] rounded-lg px-3 py-2 text-[#F6F3EF]" />
                 </div>
               </div>
             )}
@@ -371,11 +371,11 @@ export default function PdfToolsPage() {
           </Card>
 
           {result && (
-            <Card className="p-5 border-[#42C8FF]/40 space-y-3">
+            <Card className="p-5 border-[#D3BEF5]/40 space-y-3">
               {result.parts ? (
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-sm font-semibold text-[#F1F5F9]">Split into {result.parts.length} parts</p>
+                    <p className="text-sm font-semibold text-[#F6F3EF]">Split into {result.parts.length} parts</p>
                     {result.zip_download_url && (
                       <Button size="sm" onClick={() => triggerDownload(result.job_id, "split_parts.zip")} icon={<Download size={14} />}>
                         Download All (ZIP)
@@ -384,8 +384,8 @@ export default function PdfToolsPage() {
                   </div>
                   <div className="space-y-1.5">
                     {result.parts.map((p: any) => (
-                      <div key={p.filename} className="flex items-center justify-between text-xs bg-[#05060A]/60 border border-[#123E78]/50 rounded-lg px-3 py-2">
-                        <span className="font-mono text-[#F1F5F9]">{p.filename} ({p.page_count}p · {formatBytes(p.size_bytes)})</span>
+                      <div key={p.filename} className="flex items-center justify-between text-xs bg-[#080809]/60 border border-[#37333E]/50 rounded-lg px-3 py-2">
+                        <span className="font-mono text-[#F6F3EF]">{p.filename} ({p.page_count}p · {formatBytes(p.size_bytes)})</span>
                         <Button size="sm" variant="ghost" onClick={() => triggerDownload(result.job_id, p.filename)}>Download</Button>
                       </div>
                     ))}
@@ -396,8 +396,8 @@ export default function PdfToolsPage() {
                   <div className="flex items-center gap-3">
                     <CheckCircle2 size={20} className="text-[#34D399]" />
                     <div>
-                      <p className="text-sm font-semibold text-[#F1F5F9]">{result.output_filename}</p>
-                      <p className="text-xs font-mono text-[#8CA0BA]">
+                      <p className="text-sm font-semibold text-[#F6F3EF]">{result.output_filename}</p>
+                      <p className="text-xs font-mono text-[#C5C0CA]">
                         {formatBytes(result.size_bytes)}{result.page_count ? ` · ${result.page_count} page(s)` : ""}
                       </p>
                     </div>

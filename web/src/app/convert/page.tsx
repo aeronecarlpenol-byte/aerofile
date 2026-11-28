@@ -189,10 +189,10 @@ export default function ConvertPage() {
       />
 
       {capabilities && (
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-[#8CA0BA] bg-[#0A1120]/70 border border-[#123E78]/50 rounded-xl px-4 py-2.5">
-          <span className="text-[#42C8FF] font-semibold mr-1">SUPPORTED INPUTS:</span>
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-[#C5C0CA] bg-[#111113]/70 border border-[#37333E]/50 rounded-xl px-4 py-2.5">
+          <span className="text-[#D3BEF5] font-semibold mr-1">SUPPORTED INPUTS:</span>
           {capabilities.supported_sources.map((src) => (
-            <span key={src} className="px-2 py-0.5 rounded bg-[#05060A] border border-[#123E78]/60 text-[#F1F5F9] uppercase">
+            <span key={src} className="px-2 py-0.5 rounded bg-[#080809] border border-[#37333E]/60 text-[#F6F3EF] uppercase">
               {src}
             </span>
           ))}
@@ -204,7 +204,7 @@ export default function ConvertPage() {
       {items.length > 0 ? (
         <div className="space-y-5">
           <div className="flex items-center justify-between">
-            <p className="text-xs font-mono text-[#8CA0BA]">
+            <p className="text-xs font-mono text-[#C5C0CA]">
               QUEUE · {items.length} FILE{items.length === 1 ? "" : "S"}
             </p>
             <Button variant="ghost" size="sm" onClick={resetAll} icon={<RotateCcw size={13} />}>
@@ -225,8 +225,8 @@ export default function ConvertPage() {
                       {item.file.detected_type}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium text-[#F1F5F9] truncate">{item.file.original_name}</p>
-                      <p className="text-xs font-mono text-[#8CA0BA]">
+                      <p className="text-sm font-medium text-[#F6F3EF] truncate">{item.file.original_name}</p>
+                      <p className="text-xs font-mono text-[#C5C0CA]">
                         {formatBytes(item.file.size_bytes)}
                         {item.outputSize ? ` → ${formatBytes(item.outputSize)}` : ""}
                         {item.durationMs ? ` · ${item.durationMs}ms` : ""}
@@ -235,12 +235,12 @@ export default function ConvertPage() {
 
                     {item.availableTargets.length > 0 && (
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono text-[#8CA0BA]">→</span>
+                        <span className="text-xs font-mono text-[#C5C0CA]">→</span>
                         <select
                           value={item.targetFormat}
                           disabled={converting}
                           onChange={(e) => setItemTarget(item.id, e.target.value as OutputFormat)}
-                          className="bg-[#05060A] border border-[#123E78] rounded-lg px-2.5 py-1.5 text-xs font-mono uppercase text-[#F1F5F9]"
+                          className="bg-[#080809] border border-[#37333E] rounded-lg px-2.5 py-1.5 text-xs font-mono uppercase text-[#F6F3EF]"
                         >
                           {item.availableTargets.map((t) => (
                             <option key={t} value={t}>{t.toUpperCase()}</option>
@@ -274,7 +274,7 @@ export default function ConvertPage() {
                     <button
                       onClick={() => removeItem(item.id)}
                       disabled={converting}
-                      className="p-2 rounded-lg text-[#8CA0BA] hover:text-red-400 hover:bg-red-500/10 disabled:opacity-30"
+                      className="p-2 rounded-lg text-[#C5C0CA] hover:text-red-400 hover:bg-red-500/10 disabled:opacity-30"
                       title="Remove"
                     >
                       <Trash2 size={14} />
@@ -294,8 +294,8 @@ export default function ConvertPage() {
           {needsQuality && (
             <Card className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-mono text-[#42C8FF] uppercase">Output Quality</p>
-                <p className="text-xs text-[#8CA0BA]">Applies to lossy image/PDF targets ({quality}%).</p>
+                <p className="text-xs font-mono text-[#D3BEF5] uppercase">Output Quality</p>
+                <p className="text-xs text-[#C5C0CA]">Applies to lossy image/PDF targets ({quality}%).</p>
               </div>
               <input
                 type="range"
@@ -303,7 +303,7 @@ export default function ConvertPage() {
                 max={100}
                 value={quality}
                 onChange={(e) => setQuality(Number(e.target.value))}
-                className="w-full sm:w-52 accent-[#1677FF]"
+                className="w-full sm:w-52 accent-[#B9A0E6]"
               />
             </Card>
           )}
