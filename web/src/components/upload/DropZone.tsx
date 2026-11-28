@@ -2,8 +2,8 @@
 "use client";
 import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
-import { Upload, FileText, AlertCircle } from "lucide-react";
-import { cn, SUPPORTED_MIME_TYPES, SUPPORTED_EXTENSIONS } from "@/lib/utils";
+import { Upload, AlertCircle } from "lucide-react";
+import { cn, SUPPORTED_MIME_TYPES } from "@/lib/utils";
 
 interface DropZoneProps {
   onFiles: (files: File[]) => void;
@@ -27,7 +27,7 @@ export function DropZone({ onFiles, disabled, className, compact }: DropZoneProp
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     disabled,
-    accept: SUPPORTED_MIME_TYPES.reduce((acc, m) => ({ ...acc, [m]: [] }), {}),
+    accept: SUPPORTED_MIME_TYPES.reduce<Record<string, string[]>>((acc, m) => ({ ...acc, [m]: [] }), {}),
     maxSize: 100 * 1024 * 1024,
   });
 

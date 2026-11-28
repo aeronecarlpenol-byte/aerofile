@@ -2,7 +2,7 @@
 "use client";
 import { useState, useCallback } from "react";
 import {
-  GitMerge, RotateCw, Trash2, GripVertical,
+  GitMerge, Trash2, GripVertical,
   Download, AlertTriangle, CheckCircle2, Loader2,
 } from "lucide-react";
 import toast from "react-hot-toast";
@@ -18,7 +18,7 @@ import { CSS } from "@dnd-kit/utilities";
 
 import { DropZone } from "@/components/upload/DropZone";
 import { UploadQueue } from "@/components/upload/UploadQueue";
-import { Button, Card, Badge, SectionHeader, EmptyState, Spinner, ProgressBar } from "@/components/ui";
+import { Button, Card, Badge, SectionHeader, EmptyState } from "@/components/ui";
 import { uploadFiles, mergeFiles, triggerDownload } from "@/lib/api";
 import { formatBytes, getFileTypeColor, cn } from "@/lib/utils";
 import type { UploadedFile, UploadQueueItem, PageOperation } from "@/types";

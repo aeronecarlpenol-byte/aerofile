@@ -2,16 +2,15 @@
 "use client";
 import { useState } from "react";
 import {
-  FolderOpen, Upload, Eye, Download, Trash2,
-  RefreshCw, FileText, Image,
+  FolderOpen, Eye, Trash2,
 } from "lucide-react";
 import toast from "react-hot-toast";
 
 import { DropZone } from "@/components/upload/DropZone";
-import { Button, Card, Badge, SectionHeader, EmptyState, Spinner } from "@/components/ui";
-import { uploadFiles, triggerDownload, deleteSession, getPreviewUrl } from "@/lib/api";
+import { Button, Card, SectionHeader, EmptyState, Spinner } from "@/components/ui";
+import { uploadFiles, deleteSession, getPreviewUrl } from "@/lib/api";
 import { formatBytes, getFileTypeColor, truncateFilename } from "@/lib/utils";
-import type { UploadedFile, SessionInfo } from "@/types";
+import type { UploadedFile } from "@/types";
 
 export default function FilesPage() {
   const [sessionId, setSessionId] = useState<string | null>(null);

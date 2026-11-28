@@ -3,7 +3,7 @@
 import { useState } from "react";
 import {
   FileText, RotateCw, Trash2, Scissors, Minimize2,
-  Download, ChevronDown, ChevronUp, AlertCircle,
+  Download,
 } from "lucide-react";
 import toast from "react-hot-toast";
 
@@ -13,8 +13,8 @@ import {
   uploadFiles, rotatePDF, deletePDFPages,
   splitPDF, compressPDF, triggerDownload,
 } from "@/lib/api";
-import { formatBytes, getFileTypeColor } from "@/lib/utils";
-import type { UploadedFile, JobResult } from "@/types";
+import { formatBytes } from "@/lib/utils";
+import type { UploadedFile } from "@/types";
 
 type Tool = "rotate" | "delete" | "split" | "compress";
 
@@ -197,7 +197,7 @@ export default function PdfToolsPage() {
               <input className="input-field w-full mt-2" placeholder="e.g. 3, 6"
                 value={splitPageList} onChange={(e) => setSplitPageList(e.target.value)} />
               <p className="text-xs text-slate-500 mt-2">
-                E.g. entering "3" on a 5-page PDF → Part 1: pages 1-2, Part 2: pages 3-5
+                E.g. entering &ldquo;3&rdquo; on a 5-page PDF → Part 1: pages 1-2, Part 2: pages 3-5
               </p>
             </div>
           )}

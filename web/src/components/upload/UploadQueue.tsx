@@ -1,7 +1,7 @@
 // UNIFILE — Upload Queue Component
 "use client";
-import { CheckCircle2, XCircle, Loader2, FileText, X } from "lucide-react";
-import { cn, formatBytes, getFileTypeColor, getFileTypeLabel } from "@/lib/utils";
+import { CheckCircle2, XCircle, Loader2, X } from "lucide-react";
+import { cn, formatBytes, getFileTypeColor } from "@/lib/utils";
 import { ProgressBar } from "@/components/ui";
 import type { UploadQueueItem } from "@/types";
 
