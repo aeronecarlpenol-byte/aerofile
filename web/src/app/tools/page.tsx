@@ -164,7 +164,7 @@ export default function ToolsPage() {
           title="Image & Data Tools"
           subtitle="Compress, resize, crop, rotate, inspect metadata, and format structured data."
         />
-        <Badge variant="success" className="self-start sm:self-auto flex items-center gap-1.5">
+        <Badge color="green" className="self-start sm:self-auto flex items-center gap-1.5">
           <Monitor size={12} /> 100% Browser Local · Zero Upload
         </Badge>
       </div>

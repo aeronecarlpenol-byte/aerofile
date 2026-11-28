@@ -406,7 +406,7 @@ export default function ConvertPage() {
                     </p>
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
-                    <Badge variant={h.status === "completed" ? "success" : "warning"}>{h.status}</Badge>
+                    <Badge color={h.status === "completed" ? "green" : "orange"}>{h.status}</Badge>
                     <button
                       type="button"
                       onClick={() => setHistory(removeConversionHistoryItem(h.id))}
@@ -428,7 +428,7 @@ export default function ConvertPage() {
 
       {items.length === 0 ? (
         <EmptyState
-          icon={RefreshCw}
+          icon={<RefreshCw size={24} />}
           title="No files in conversion queue"
           description="Drop images, PDFs, documents, spreadsheets, JSON/CSV/TSV/XML, or ZIP/TAR/GZ archives above."
         />
@@ -463,7 +463,7 @@ export default function ConvertPage() {
                         {it.localInfo.detectedFormat}
                       </span>
                       <p className="text-sm font-medium text-[#F6F3EF] truncate">{it.rawFile.name}</p>
-                      <Badge variant={it.processingMode === "local" ? "success" : "info"}>
+                      <Badge color={it.processingMode === "local" ? "green" : "blue"}>
                         {it.processingMode === "local" ? (
                           <span className="inline-flex items-center gap-1"><Monitor size={10} /> Browser Local</span>
                         ) : (

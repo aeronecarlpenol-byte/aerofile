@@ -104,7 +104,7 @@ export default function OcrPage() {
           title="OCR Text Extraction"
           subtitle="Extract text from images locally in your browser using Tesseract.js — zero server upload."
         />
-        <Badge variant="success" className="self-start sm:self-auto flex items-center gap-1.5">
+        <Badge color="green" className="self-start sm:self-auto flex items-center gap-1.5">
           <Monitor size={12} /> Browser Local · Private
         </Badge>
       </div>

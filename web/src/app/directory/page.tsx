@@ -177,11 +177,11 @@ export default function DirectoryPage() {
                   <span className="uppercase text-[#D3BEF5]">{p.target}</span>
                 </div>
                 <div className="flex items-center gap-2 mt-1.5">
-                  <Badge variant="default">{p.category}</Badge>
-                  <Badge variant={p.mode === "local" ? "success" : "info"}>
+                  <Badge color="gray">{p.category}</Badge>
+                  <Badge color={p.mode === "local" ? "green" : "blue"}>
                     {p.mode === "local" ? "Browser" : "Server"}
                   </Badge>
-                  {p.lossy && <Badge variant="warning">Lossy</Badge>}
+                  {p.lossy && <Badge color="orange">Lossy</Badge>}
                 </div>
               </div>
               <ArrowRight size={16} className="text-[#A39BA9] group-hover:text-[#D3BEF5] transition-colors" />
