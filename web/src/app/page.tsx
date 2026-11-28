@@ -72,12 +72,6 @@ const TOOLS = [
   },
 ];
 
-const FORMATS = [
-  "PDF", "PNG", "JPG", "WEBP", "AVIF", "ICO", "BMP",
-  "TIFF", "GIF", "SVG", "DOCX", "TXT", "MD", "HTML", "RTF",
-  "JSON", "CSV", "TSV", "XML", "ZIP", "TAR", "GZ",
-];
-
 export default function DashboardPage() {
   return (
     <div className="p-4 sm:p-6 md:p-8 max-w-6xl mx-auto space-y-6 animate-fade-in">
@@ -180,29 +174,6 @@ export default function DashboardPage() {
             </Card>
           </Link>
         ))}
-      </section>
-
-      {/* Supported Formats & Brand Statement Strip */}
-      <section className="bg-[#111113] border border-[#37333E]/55 rounded-xl px-5 py-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#C5C0CA]">
-            SUPPORTED INPUTS
-          </span>
-          <div className="flex flex-wrap gap-1.5">
-            {FORMATS.map((fmt) => (
-              <span
-                key={fmt}
-                className="text-[11px] font-mono bg-[#09090B] border border-[#37333E]/60 text-[#C5C0CA] px-2.5 py-0.5 rounded-md"
-              >
-                .{fmt.toLowerCase()}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="pt-2 border-t border-[#37333E]/35 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#A39BA9]">
-          <span>{BRAND.name} — {BRAND.tagline}</span>
-          <span>By {BRAND.creator}</span>
-        </div>
       </section>
     </div>
   );
