@@ -22,7 +22,7 @@ export const BRAND = {
     textMuted: "#C5C0CA",
   },
   assets: {
-    favicon: "/favicon.svg",
+    favicon: "/aerofile-logo.png",
   },
   metadata: {
     title: "AeroFile — Simplifying Every Format.",
